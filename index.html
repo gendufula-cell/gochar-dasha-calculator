@@ -302,13 +302,38 @@
         <label id="lblCoords" for="coords">Coordinates (Lat, Lon, TZ)</label>
         <input type="text" id="coords" value="20.2961, 85.8245, 5.5" />
       </div>
+      <div>
+        <label for="ayanamsaType">Panjika / Ayanamsa System</label>
+        <select id="ayanamsaType">
+          <option value="jagannath">Jagannath Panjika / Surya Siddhanta</option>
+          <option value="lahiri">Lahiri (Chitrapaksha Sidereal)</option>
+        </select>
+      </div>
+      <div>
+        <label for="lagnaOverride">Janma Lagna (Auto / Lock)</label>
+        <select id="lagnaOverride">
+          <option value="auto">Auto-Calculate from Birth Time</option>
+          <option value="0">1. Aries (Mesha)</option>
+          <option value="1">2. Taurus (Vrishabha)</option>
+          <option value="2">3. Gemini (Mithuna)</option>
+          <option value="3">4. Cancer (Karka)</option>
+          <option value="4">5. Leo (Simha)</option>
+          <option value="5">6. Virgo (Kanya)</option>
+          <option value="6">7. Libra (Tula)</option>
+          <option value="7">8. Scorpio (Vrischika)</option>
+          <option value="8">9. Sagittarius (Dhanu)</option>
+          <option value="9">10. Capricorn (Makara)</option>
+          <option value="10">11. Aquarius (Kumbha)</option>
+          <option value="11">12. Pisces (Meena)</option>
+        </select>
+      </div>
     </div>
 
     <button class="primary-btn" id="calcBtn" onclick="runAstrologyEngine()">Generate 12-Month Gochar & Dasha Report</button>
     <div id="errorBox" class="error-box"></div>
   </div>
 
-  <div id="loader" class="loader">Computing Lahiri sidereal longitudes, Ashtakavarga bindus, Vedha obstructions & Vimshottari MD/AD/PD timeline...</div>
+  <div id="loader" class="loader">Computing sidereal longitudes, Ashtakavarga bindus, Vedha obstructions & Vimshottari MD/AD/PD timeline...</div>
 
   <div id="result" class="card">
     <div class="dasha-banner">
@@ -317,7 +342,7 @@
       <div class="sub" id="activeDashaDates">-</div>
     </div>
 
-    <div class="sec-title" id="secNatal">1. Natal Janma Kundali & Sidereal Anchors (Lahiri)</div>
+    <div class="sec-title" id="secNatal">1. Natal Janma Kundali & Sidereal Anchors</div>
     <div class="stats-4">
       <div class="stat">
         <div class="stat-label">Janma Rashi (Moon)</div>
@@ -481,15 +506,17 @@
     return ((deg % 360) + 360) % 360;
   }
 
-  function getLahiriAyanamsa(jd) {
+  function getAyanamsa(jd, system) {
     const T = (jd - 2451545.0) / 36525.0;
-    return 23.850644 + 1.396971 * T;
+    const lahiri = 23.850644 + 1.396971 * T;
+    // Jagannath Panjika / Surya Siddhanta traditional Bhasvati offset (~2.25 deg)
+    return system === "jagannath" ? lahiri - 2.25 : lahiri;
   }
 
-  function computeSiderealPlanets(jd) {
+  function computeSiderealPlanets(jd, system) {
     const d = jd - 2451545.0;
     const T = d / 36525.0;
-    const ayan = getLahiriAyanamsa(jd);
+    const ayan = getAyanamsa(jd, system);
     const rad = Math.PI / 180;
 
     // Sun
@@ -590,16 +617,17 @@
     };
   }
 
-  function computeLagna(jd, lat, lon) {
+  function computeLagna(jd, lat, lon, system) {
     const T = (jd - 2451545.0) / 36525.0;
     const gmst = norm360(280.46061837 + 360.98564736629 * (jd - 2451545.0) + 0.000387933 * T * T);
     const lst = norm360(gmst + lon);
     const eps = 23.439291 - 0.0130042 * T;
     const rad = Math.PI / 180;
-    const y = -Math.cos(lst * rad);
-    const x = Math.sin(lst * rad) * Math.cos(eps * rad) + Math.tan(lat * rad) * Math.sin(eps * rad);
+    // Corrected quadrant signs: prevents the 180-degree Aquarius -> Leo flip
+    const y = Math.cos(lst * rad);
+    const x = -(Math.sin(lst * rad) * Math.cos(eps * rad) + Math.tan(lat * rad) * Math.sin(eps * rad));
     const ascTrop = norm360(Math.atan2(y, x) / rad);
-    return norm360(ascTrop - getLahiriAyanamsa(jd));
+    return norm360(ascTrop - getAyanamsa(jd, system));
   }
 
   function formatDeg(deg) {
@@ -711,6 +739,8 @@
     const dob = document.getElementById("dob").value;
     const tob = document.getElementById("tob").value || "12:00";
     const startMonth = document.getElementById("startMonth").value;
+    const system = document.getElementById("ayanamsaType").value;
+    const overrideVal = document.getElementById("lagnaOverride").value;
     const coordParts = document.getElementById("coords").value.split(",").map(Number);
     const errorBox = document.getElementById("errorBox");
     errorBox.style.display = "none";
@@ -728,9 +758,11 @@
     const birthJD = toJulianDay(by, bm, bd, birthHourUT);
     const birthDateObj = new Date(Date.UTC(by, bm - 1, bd, bh, bmin));
 
-    const natalPlanets = computeSiderealPlanets(birthJD);
-    const lagnaDeg = computeLagna(birthJD, lat, lon);
-    const lagnaRashiIdx = Math.floor(lagnaDeg / 30);
+    const natalPlanets = computeSiderealPlanets(birthJD, system);
+    const computedLagnaDeg = computeLagna(birthJD, lat, lon, system);
+    const lagnaRashiIdx = overrideVal === "auto" ? Math.floor(computedLagnaDeg / 30) : Number(overrideVal);
+    const lagnaDeg = overrideVal === "auto" ? computedLagnaDeg : lagnaRashiIdx * 30 + (computedLagnaDeg % 30);
+
     const moonDeg = natalPlanets.Moon;
     const moonRashiIdx = Math.floor(moonDeg / 30);
     const nakIdx = Math.floor(moonDeg / (360 / 27));
@@ -742,7 +774,7 @@
     for (let i = 0; i < 12; i++) {
       const d = new Date(Date.UTC(sy, sm - 1 + i, 15, 6, 0));
       const mJD = toJulianDay(d.getUTCFullYear(), d.getUTCMonth() + 1, 15, 6);
-      const tPlanets = computeSiderealPlanets(mJD);
+      const tPlanets = computeSiderealPlanets(mJD, system);
       const gochar = evaluateGocharMonth(moonRashiIdx, tPlanets);
       const dasha = computeActiveDasha(moonDeg, birthDateObj, d);
       months.push({
@@ -761,6 +793,7 @@
       lat,
       lon,
       tz,
+      system,
       natalPlanets,
       lagnaDeg,
       lagnaRashiIdx,
@@ -777,7 +810,6 @@
 
     renderAll(payload);
 
-    // Optional AI synthesis call to Cloudflare Pages Function (/api/gochar or /api/predict)
     try {
       const res = await fetch("/api/gochar", {
         method: "POST",
@@ -845,14 +877,6 @@
   }
 
   function renderOdiaChakra(p) {
-    // Eastern Odia Rashi-Fixed Chakra layout (Aries at top-center, counter-clockwise)
-    const gridMap = [
-      1,  0, 11,
-      2, -1, 10,
-      3,  4,  9,
-      5,  6,  7  // Note: 3x4 or 3x3 fixed Rashi map; using 3x3 standard Odia outer 8 + split corners
-    ];
-    // 12-Rashi Eastern Odia 3x3 Corner-Split Grid
     const cells = [
       { rashi: [1, 2], title: "Vrishabha / Mithuna" },
       { rashi: [0], title: "Mesha (Aries)" },
@@ -924,9 +948,9 @@
           Dasha: ${m.dasha.md}-${m.dasha.ad}-${m.dasha.pd}
         </div>
         <div style="font-size:0.8rem;color:#cbd5e1;">
-          • Guru: H${jup.house} ${jup.vedha ? "(Vedha Blocked)" : jup.favorable ? "(Supportive)" : "(Neutral)"}<br/>
-          • Shani: H${sat.house} ${sat.vedha ? "(Vedha Blocked)" : sat.favorable ? "(Strong)" : "(Karmic Test)"}<br/>
-          • Rahu: H${rahu.house} ${rahu.favorable ? "(Growth)" : "(Restless)"}
+• Guru: H${jup.house} ${jup.vedha ? "(Vedha Blocked)" : jup.favorable ? "(Supportive)" : "(Neutral)"}<br/>
+• Shani: H${sat.house} ${sat.vedha ? "(Vedha Blocked)" : sat.favorable ? "(Strong)" : "(Karmic Test)"}<br/>
+• Rahu: H${rahu.house} ${rahu.favorable ? "(Growth)" : "(Restless)"}
         </div>
       `;
       container.appendChild(card);

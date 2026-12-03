@@ -272,15 +272,15 @@
     <div class="grid-form">
       <div>
         <label for="fullName">Full Name (Optional)</label>
-        <input type="text" id="fullName" placeholder="e.g., Swapnanta Kumar Das" />
+        <input type="text" id="fullName" placeholder="e.g., Aarav Sharma" />
       </div>
       <div>
         <label for="dob">Date of Birth</label>
-        <input type="date" id="dob" value="1981-07-30" />
+        <input type="date" id="dob" value="1995-05-15" />
       </div>
       <div>
         <label for="tob">Time of Birth (24-hr)</label>
-        <input type="time" id="tob" value="19:25" />
+        <input type="time" id="tob" value="10:30" />
       </div>
       <div>
         <label id="lblStart" for="startMonth">Forecast Starting Month</label>
@@ -623,7 +623,6 @@
     const lst = norm360(gmst + lon);
     const eps = 23.439291 - 0.0130042 * T;
     const rad = Math.PI / 180;
-    // Corrected quadrant signs: prevents the 180-degree Aquarius -> Leo flip
     const y = Math.cos(lst * rad);
     const x = -(Math.sin(lst * rad) * Math.cos(eps * rad) + Math.tan(lat * rad) * Math.sin(eps * rad));
     const ascTrop = norm360(Math.atan2(y, x) / rad);

@@ -48,11 +48,7 @@
       color: var(--teal);
       margin-bottom: 4px;
     }
-    h1 {
-      font-size: 1.55rem;
-      font-weight: 700;
-      color: var(--text);
-    }
+    h1 { font-size: 1.55rem; font-weight: 700; color: var(--text); }
     .subtitle {
       font-family: system-ui, -apple-system, sans-serif;
       font-size: 0.86rem;
@@ -109,11 +105,6 @@
       color: var(--text);
       font-size: 0.94rem;
     }
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--teal);
-      box-shadow: 0 0 0 2px rgba(29, 92, 90, 0.14);
-    }
     .primary-btn {
       font-family: system-ui, -apple-system, sans-serif;
       width: 100%;
@@ -152,9 +143,9 @@
     .dasha-banner {
       background: var(--surface-alt);
       border-left: 4px solid var(--gold);
-      border-top: 1px solid var(--border);
-      border-right: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+      border: 1px solid var(--border);
+      border-left-width: 4px;
+      border-left-color: var(--gold);
       border-radius: 8px;
       padding: 15px 18px;
       margin-bottom: 20px;
@@ -216,12 +207,7 @@
       color: var(--muted);
       font-weight: 700;
     }
-    .stat-val {
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-top: 3px;
-    }
+    .stat-val { font-size: 1.12rem; font-weight: 700; color: var(--text); margin-top: 3px; }
     .stat-sub {
       font-family: system-ui, -apple-system, sans-serif;
       font-size: 0.81rem;
@@ -231,7 +217,7 @@
     }
     .chakras-dual {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 20px;
       margin: 14px 0 20px;
     }
@@ -242,12 +228,7 @@
       padding: 14px;
       text-align: center;
     }
-    .chakra-heading {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 3px;
-    }
+    .chakra-heading { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 3px; }
     .chakra-sub {
       font-family: system-ui, -apple-system, sans-serif;
       font-size: 0.77rem;
@@ -283,11 +264,7 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
-    td {
-      padding: 8px 11px;
-      border-bottom: 1px solid var(--border);
-      color: var(--text);
-    }
+    td { padding: 8px 11px; border-bottom: 1px solid var(--border); color: var(--text); }
     tr:nth-child(even) td { background: #fcfaf5; }
     .tag-retro {
       display: inline-block;
@@ -327,26 +304,12 @@
       font-weight: 700;
       font-size: 0.94rem;
     }
-    .badge {
-      font-size: 0.73rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
+    .badge { font-size: 0.73rem; padding: 2px 8px; border-radius: 999px; font-weight: 700; }
     .badge.good { background: var(--teal-bg); color: var(--teal); }
     .badge.mixed { background: var(--gold-bg); color: var(--gold); }
     .badge.caution { background: var(--rust-bg); color: var(--rust); }
-    .dasha-mini {
-      font-size: 0.79rem;
-      font-weight: 700;
-      color: var(--gold);
-      margin-bottom: 6px;
-    }
-    .gochar-lines {
-      font-size: 0.81rem;
-      color: #3a3530;
-      line-height: 1.5;
-    }
+    .dasha-mini { font-size: 0.79rem; font-weight: 700; color: var(--gold); margin-bottom: 6px; }
+    .gochar-lines { font-size: 0.81rem; color: #3a3530; line-height: 1.5; }
     .synthesis-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -359,16 +322,8 @@
       border-radius: 8px;
       padding: 15px;
     }
-    .domain-card h4 {
-      font-size: 0.95rem;
-      color: var(--teal);
-      margin-bottom: 5px;
-    }
-    .domain-card p {
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 0.87rem;
-      color: var(--text);
-    }
+    .domain-card h4 { font-size: 0.95rem; color: var(--teal); margin-bottom: 5px; }
+    .domain-card p { font-family: system-ui, -apple-system, sans-serif; font-size: 0.87rem; color: var(--text); }
     .report-body {
       font-family: system-ui, -apple-system, sans-serif;
       background: #fff;
@@ -379,12 +334,7 @@
       font-size: 0.91rem;
       color: var(--text);
     }
-    .actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 16px;
-      flex-wrap: wrap;
-    }
+    .actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
     .btn-sec {
       font-family: system-ui, -apple-system, sans-serif;
       background: var(--surface);
@@ -396,10 +346,6 @@
       font-weight: 600;
       font-size: 0.87rem;
     }
-    .btn-sec:hover {
-      background: var(--surface-alt);
-      border-color: var(--teal);
-    }
     @media print {
       body { background: #fff; padding: 0; }
       .card { border: 1px solid #ccc; box-shadow: none; }
@@ -409,6 +355,7 @@
 </head>
 <body>
 <div class="container">
+  <div id="globalErr" class="error-box" style="margin-bottom:14px;"></div>
   <header>
     <div>
       <div class="brand-tag">Odisha Jagannath Panji • Eastern Chakra Jyotish</div>
@@ -416,8 +363,8 @@
       <div class="subtitle" id="uiSubtitle">12-Chamber Eastern Chakra • Graha Sphuta • Vedha-Checked 12-Month Transits</div>
     </div>
     <div class="lang-toggle">
-      <button class="lang-btn active" id="btnEn" onclick="setLang('en')">English</button>
-      <button class="lang-btn" id="btnOr" onclick="setLang('or')">ଓଡ଼ିଆ</button>
+      <button type="button" class="lang-btn active" id="btnEn">English</button>
+      <button type="button" class="lang-btn" id="btnOr">ଓଡ଼ିଆ</button>
     </div>
   </header>
 
@@ -441,7 +388,7 @@
       </div>
       <div>
         <label for="citySelect">Birth Location</label>
-        <select id="citySelect" onchange="applyCity()">
+        <select id="citySelect">
           <option value="20.2961,85.8245,5.5">Bhubaneswar, Odisha (IST)</option>
           <option value="19.8135,85.8312,5.5">Puri, Odisha (IST)</option>
           <option value="20.4625,85.8830,5.5">Cuttack, Odisha (IST)</option>
@@ -485,7 +432,7 @@
       </div>
     </div>
 
-    <button class="primary-btn" id="calcBtn" onclick="runAstrologyEngine()">Generate Eastern Odia Kundali & 12-Month Report</button>
+    <button type="button" class="primary-btn" id="calcBtn">Generate Eastern Odia Kundali & 12-Month Report</button>
     <div id="errorBox" class="error-box"></div>
   </div>
 
@@ -577,21 +524,28 @@
     <div id="reportBody" class="report-body"></div>
 
     <div class="actions">
-      <button class="btn-sec" onclick="copyReport()">Copy Full Consultation Report</button>
-      <button class="btn-sec" onclick="window.print()">Print / Save Kundali PDF</button>
+      <button type="button" class="btn-sec" id="copyBtn">Copy Full Consultation Report</button>
+      <button type="button" class="btn-sec" id="printBtn">Print / Save Kundali PDF</button>
     </div>
   </div>
 </div>
 
 <script>
+window.onerror = function (msg, url, line) {
+  var box = document.getElementById("globalErr");
+  if (box) {
+    box.style.display = "block";
+    box.textContent = "Script Error (Line " + line + "): " + msg;
+  }
+};
+
+document.addEventListener("DOMContentLoaded", function () {
   let currentLang = "en";
   let lastPayload = null;
 
-  (function initStartMonth() {
-    const now = new Date();
-    const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
-    document.getElementById("startMonth").value = ym;
-  })();
+  const now = new Date();
+  document.getElementById("startMonth").value =
+    now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
 
   const RASHIS = [
     { en: "Mesha (Aries)", shortEn: "Mesha", or: "ମେଷ", lord: "Mars" },
@@ -609,15 +563,751 @@
   ];
 
   const GRAHAS = {
-    Sun: { en: "Sun (Surya)", abbrEn: "Su", or: "ରବି", abbrOr: "ରବି" },
-    Moon: { en: "Moon (Chandra)", abbrEn: "Mo", or: "ଚନ୍ଦ୍ର", abbrOr: "ଚ" },
-    Mars: { en: "Mars (Mangal)", abbrEn: "Ma", or: "ମଙ୍ଗଳ", abbrOr: "ମଂ" },
-    Mercury: { en: "Mercury (Budha)", abbrEn: "Me", or: "ବୁଧ", abbrOr: "ବୁ" },
-    Jupiter: { en: "Jupiter (Guru)", abbrEn: "Ju", or: "ବୃହସ୍ପତି", abbrOr: "ବୃ" },
-    Venus: { en: "Venus (Shukra)", abbrEn: "Ve", or: "ଶୁକ୍ର", abbrOr: "ଶୁ" },
-    Saturn: { en: "Saturn (Shani)", abbrEn: "Sa", or: "ଶନି", abbrOr: "ଶ" },
-    Rahu: { en: "Rahu", abbrEn: "Ra", or: "ରାହୁ", abbrOr: "ରା" },
-    Ketu: { en: "Ketu", abbrEn: "Ke", or: "କେତୁ", abbrOr: "କେ" }
+    Sun: { en: "Sun (Surya)", abbrEn: "Su", or: "ରବି" },
+    Moon: { en: "Moon (Chandra)", abbrEn: "Mo", or: "ଚନ୍ଦ୍ର" },
+    Mars: { en: "Mars (Mangal)", abbrEn: "Ma", or: "ମଙ୍ଗଳ" },
+    Mercury: { en: "Mercury (Budha)", abbrEn: "Me", or: "ବୁଧ" },
+    Jupiter: { en: "Jupiter (Guru)", abbrEn: "Ju", or: "ବୃହସ୍ପତି" },
+    Venus: { en: "Venus (Shukra)", abbrEn: "Ve", or: "ଶୁକ୍ର" },
+    Saturn: { en: "Saturn (Shani)", abbrEn: "Sa", or: "ଶନି" },
+    Rahu: { en: "Rahu", abbrEn: "Ra", or: "ରାହୁ" },
+    Ketu: { en: "Ketu", abbrEn: "Ke", or: "କେତୁ" }
   };
 
-  co
+  const NAKSHATRAS = [
+    { en: "Ashwini", or: "ଅଶ୍ୱିନୀ", lord: "Ketu" },
+    { en: "Bharani", or: "ଦ୍ୱିଜା", lord: "Venus" },
+    { en: "Krittika", or: "କୃତ୍ତିକା", lord: "Sun" },
+    { en: "Rohini", or: "ରୋହିଣୀ", lord: "Moon" },
+    { en: "Mrigashira", or: "ମୃଗଶିରା", lord: "Mars" },
+    { en: "Ardra", or: "ଆର୍ଦ୍ରା", lord: "Rahu" },
+    { en: "Punarvasu", or: "ପୁନର୍ବସୁ", lord: "Jupiter" },
+    { en: "Pushya", or: "ପୁଷ୍ୟା", lord: "Saturn" },
+    { en: "Ashlesha", or: "ଅଶ୍ଳେଷା", lord: "Mercury" },
+    { en: "Magha", or: "ମଘା", lord: "Ketu" },
+    { en: "Purva Phalguni", or: "ପୂର୍ବାଫାଲଗୁନୀ", lord: "Venus" },
+    { en: "Uttara Phalguni", or: "ଉତ୍ତରାଫାଲଗୁନୀ", lord: "Sun" },
+    { en: "Hasta", or: "ହସ୍ତା", lord: "Moon" },
+    { en: "Chitra", or: "ଚିତ୍ରା", lord: "Mars" },
+    { en: "Swati", or: "ସ୍ୱାତୀ", lord: "Rahu" },
+    { en: "Vishakha", or: "ବିଶାଖା", lord: "Jupiter" },
+    { en: "Anuradha", or: "ଅନୁରାଧା", lord: "Saturn" },
+    { en: "Jyeshtha", or: "ଜ୍ୟେଷ୍ଠା", lord: "Mercury" },
+    { en: "Mula", or: "ମୂଳା", lord: "Ketu" },
+    { en: "Purva Ashadha", or: "ପୂର୍ବାଷାଢ଼ା", lord: "Venus" },
+    { en: "Uttara Ashadha", or: "ଉତ୍ତରାଷାଢ଼ା", lord: "Sun" },
+    { en: "Shravana", or: "ଶ୍ରବଣା", lord: "Moon" },
+    { en: "Dhanishta", or: "ଧନିଷ୍ଠା", lord: "Mars" },
+    { en: "Shatabhisha", or: "ଶତଭିଷା", lord: "Rahu" },
+    { en: "Purva Bhadrapada", or: "ପୂର୍ବଭାଦ୍ରପଦ", lord: "Jupiter" },
+    { en: "Uttara Bhadrapada", or: "ଉତ୍ତରଭାଦ୍ରପଦ", lord: "Saturn" },
+    { en: "Revati", or: "ରେବତୀ", lord: "Mercury" }
+  ];
+
+  const VIMSHOTTARI_ORDER = [
+    { lord: "Ketu", years: 7 },
+    { lord: "Venus", years: 20 },
+    { lord: "Sun", years: 6 },
+    { lord: "Moon", years: 10 },
+    { lord: "Mars", years: 7 },
+    { lord: "Rahu", years: 18 },
+    { lord: "Jupiter", years: 16 },
+    { lord: "Saturn", years: 19 },
+    { lord: "Mercury", years: 17 }
+  ];
+
+  const GOCHAR_RULES = {
+    Sun: { good: [3, 6, 10, 11], vedha: { 3: 9, 6: 12, 10: 4, 11: 5 } },
+    Moon: { good: [1, 3, 6, 7, 10, 11], vedha: { 1: 5, 3: 9, 6: 12, 7: 2, 10: 4, 11: 8 } },
+    Mars: { good: [3, 6, 11], vedha: { 3: 12, 6: 9, 11: 5 } },
+    Mercury: { good: [2, 4, 6, 8, 10, 11], vedha: { 2: 5, 4: 3, 6: 9, 8: 1, 10: 8, 11: 12 } },
+    Jupiter: { good: [2, 5, 7, 9, 11], vedha: { 2: 12, 5: 4, 7: 3, 9: 10, 11: 8 } },
+    Venus: { good: [1, 2, 3, 4, 5, 8, 9, 11, 12], vedha: { 1: 8, 2: 7, 3: 1, 4: 10, 5: 9, 8: 5, 9: 11, 11: 6, 12: 3 } },
+    Saturn: { good: [3, 6, 11], vedha: { 3: 12, 6: 9, 11: 5 } },
+    Rahu: { good: [3, 6, 10, 11], vedha: { 3: 12, 6: 9, 10: 4, 11: 5 } },
+    Ketu: { good: [3, 6, 10, 11], vedha: { 3: 12, 6: 9, 10: 4, 11: 5 } }
+  };
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.getElementById("btnEn").classList.toggle("active", lang === "en");
+    document.getElementById("btnOr").classList.toggle("active", lang === "or");
+    document.getElementById("uiTitle").textContent =
+      lang === "or" ? "ଓଡ଼ିଆ ଜାତକ ଚକ୍ର, ଗୋଚର ଓ ବିଂଶୋତ୍ତରୀ ଦଶା" : "Eastern Odia Kundali, Gochar & Vimshottari Dasha";
+    document.getElementById("uiSubtitle").textContent =
+      lang === "or"
+        ? "୧୨-ଭାବ ଓଡ଼ିଆ ଚକ୍ର • ଗ୍ରହ ସ୍ଫୁଟ • ବେଧ ବିଚାର • ୧୨ ମାସର ଗୋଚର ଫଳାଫଳ"
+        : "12-Chamber Eastern Chakra • Graha Sphuta • Vedha-Checked 12-Month Transits";
+    document.getElementById("calcBtn").textContent =
+      lang === "or" ? "ଜାତକ ଚକ୍ର ଓ ୧୨ ମାସର ଫଳାଫଳ ଦେଖନ୍ତୁ" : "Generate Eastern Odia Kundali & 12-Month Report";
+    if (lastPayload) renderAll(lastPayload);
+  }
+
+  document.getElementById("btnEn").addEventListener("click", function () { setLang("en"); });
+  document.getElementById("btnOr").addEventListener("click", function () { setLang("or"); });
+  document.getElementById("citySelect").addEventListener("change", function () {
+    const val = this.value.split(",");
+    document.getElementById("coords").value = val[0] + ", " + val[1] + ", " + val[2];
+  });
+
+  function toJulianDay(year, month, day, hourUT) {
+    if (month <= 2) { year -= 1; month += 12; }
+    const A = Math.floor(year / 100);
+    const B = 2 - A + Math.floor(A / 4);
+    return Math.floor(365.25 * (year + 4716)) + Math.floor(30.6001 * (month + 1)) + day + hourUT / 24 + B - 1524.5;
+  }
+
+  function norm360(deg) {
+    return ((deg % 360) + 360) % 360;
+  }
+
+  function getAyanamsa(jd, system) {
+    const T = (jd - 2451545.0) / 36525.0;
+    const lahiri = 23.850644 + 1.396971 * T;
+    return system === "jagannath" ? lahiri - 2.25 : lahiri;
+  }
+
+  function computeSiderealPlanets(jd, system) {
+    const d = jd - 2451545.0;
+    const T = d / 36525.0;
+    const ayan = getAyanamsa(jd, system);
+    const rad = Math.PI / 180;
+
+    const Ms = norm360(357.5291092 + 0.98560028 * d);
+    const Ls = norm360(280.46646 + 0.98564736 * d);
+    const sunTrop = norm360(Ls + (1.914602 - 0.004817 * T) * Math.sin(Ms * rad) + 0.019993 * Math.sin(2 * Ms * rad));
+
+    const Lm = norm360(218.3164477 + 13.17639648 * d);
+    const Mm = norm360(134.9633964 + 13.06499295 * d);
+    const D = norm360(297.8501921 + 12.19074912 * d);
+    const F = norm360(93.2720950 + 13.22935024 * d);
+    const moonTrop = norm360(
+      Lm +
+      6.288774 * Math.sin(Mm * rad) +
+      1.274027 * Math.sin((2 * D - Mm) * rad) +
+      0.658314 * Math.sin(2 * D * rad) +
+      0.213618 * Math.sin(2 * Mm * rad) -
+      0.185116 * Math.sin(Ms * rad) -
+      0.114332 * Math.sin(2 * F * rad)
+    );
+
+    const rEarth = 1.00014 * (1 - 0.01671 * Math.cos(Ms * rad));
+
+    const Mma = norm360(19.3730 + 0.52402068 * d);
+    const Lma = norm360(355.4330 + 0.52403295 * d);
+    const marsHelio = norm360(Lma + 10.6912 * Math.sin(Mma * rad) + 0.6228 * Math.sin(2 * Mma * rad));
+    const rMars = 1.52368 * (1 - 0.0934 * Math.cos(Mma * rad));
+    const marsTrop = norm360(
+      Math.atan2(
+        rMars * Math.sin(marsHelio * rad) - rEarth * Math.sin(sunTrop * rad),
+        rMars * Math.cos(marsHelio * rad) - rEarth * Math.cos(sunTrop * rad)
+      ) / rad
+    );
+
+    const Mme = norm360(174.7948 + 4.09233445 * d);
+    const Lme = norm360(252.2509 + 4.09233880 * d);
+    const mercHelio = norm360(Lme + 23.4400 * Math.sin(Mme * rad) + 2.9818 * Math.sin(2 * Mme * rad));
+    const rMerc = 0.38710 * (1 - 0.2056 * Math.cos(Mme * rad));
+    const mercTrop = norm360(
+      Math.atan2(
+        rMerc * Math.sin(mercHelio * rad) - rEarth * Math.sin(sunTrop * rad),
+        rMerc * Math.cos(mercHelio * rad) - rEarth * Math.cos(sunTrop * rad)
+      ) / rad
+    );
+
+    const Mj = norm360(20.0202 + 0.08308529 * d);
+    const Lj = norm360(34.3515 + 0.08309121 * d);
+    const jupHelio = norm360(Lj + 5.5549 * Math.sin(Mj * rad) + 0.1683 * Math.sin(2 * Mj * rad));
+    const rJup = 5.20260 * (1 - 0.04849 * Math.cos(Mj * rad));
+    const jupTrop = norm360(
+      Math.atan2(
+        rJup * Math.sin(jupHelio * rad) - rEarth * Math.sin(sunTrop * rad),
+        rJup * Math.cos(jupHelio * rad) - rEarth * Math.cos(sunTrop * rad)
+      ) / rad
+    );
+
+    const Mv = norm360(50.4161 + 1.60213034 * d);
+    const Lv = norm360(181.9798 + 1.60213047 * d);
+    const venHelio = norm360(Lv + 0.7758 * Math.sin(Mv * rad));
+    const rVen = 0.72333 * (1 - 0.00677 * Math.cos(Mv * rad));
+    const venTrop = norm360(
+      Math.atan2(
+        rVen * Math.sin(venHelio * rad) - rEarth * Math.sin(sunTrop * rad),
+        rVen * Math.cos(venHelio * rad) - rEarth * Math.cos(sunTrop * rad)
+      ) / rad
+    );
+
+    const Msa = norm360(317.0207 + 0.03344414 * d);
+    const Lsa = norm360(50.0774 + 0.03345965 * d);
+    const satHelio = norm360(Lsa + 6.4062 * Math.sin(Msa * rad) + 0.2199 * Math.sin(2 * Msa * rad));
+    const rSat = 9.55491 * (1 - 0.05551 * Math.cos(Msa * rad));
+    const satTrop = norm360(
+      Math.atan2(
+        rSat * Math.sin(satHelio * rad) - rEarth * Math.sin(sunTrop * rad),
+        rSat * Math.cos(satHelio * rad) - rEarth * Math.cos(sunTrop * rad)
+      ) / rad
+    );
+
+    const rahuTrop = norm360(125.04452 - 0.0529537648 * d);
+    const ketuTrop = norm360(rahuTrop + 180);
+
+    return {
+      Sun: norm360(sunTrop - ayan),
+      Moon: norm360(moonTrop - ayan),
+      Mars: norm360(marsTrop - ayan),
+      Mercury: norm360(mercTrop - ayan),
+      Jupiter: norm360(jupTrop - ayan),
+      Venus: norm360(venTrop - ayan),
+      Saturn: norm360(satTrop - ayan),
+      Rahu: norm360(rahuTrop - ayan),
+      Ketu: norm360(ketuTrop - ayan)
+    };
+  }
+
+  function computeMotionFlags(jd, system) {
+    const p1 = computeSiderealPlanets(jd - 0.5, system);
+    const p2 = computeSiderealPlanets(jd + 0.5, system);
+    const flags = {};
+    Object.keys(p1).forEach(function (g) {
+      if (g === "Rahu" || g === "Ketu") {
+        flags[g] = true;
+      } else {
+        let diff = p2[g] - p1[g];
+        if (diff > 180) diff -= 360;
+        if (diff < -180) diff += 360;
+        flags[g] = diff < 0;
+      }
+    });
+    return flags;
+  }
+
+  function computeLagna(jd, lat, lon, system) {
+    const T = (jd - 2451545.0) / 36525.0;
+    const gmst = norm360(280.46061837 + 360.98564736629 * (jd - 2451545.0) + 0.000387933 * T * T);
+    const lst = norm360(gmst + lon);
+    const eps = 23.439291 - 0.0130042 * T;
+    const rad = Math.PI / 180;
+    const y = Math.cos(lst * rad);
+    const x = -Math.sin(lst * rad) * Math.cos(eps * rad) - Math.tan(lat * rad) * Math.sin(eps * rad);
+    const ascTrop = norm360(Math.atan2(y, x) / rad);
+    return norm360(ascTrop - getAyanamsa(jd, system));
+  }
+
+  function formatDeg(deg) {
+    const d = Math.floor(deg % 30);
+    const m = Math.floor(((deg % 30) - d) * 60);
+    return String(d).padStart(2, "0") + "° " + String(m).padStart(2, "0") + "'";
+  }
+
+  function getNakPada(deg) {
+    const nakIdx = Math.floor(deg / (360 / 27));
+    const pada = Math.floor((deg % (360 / 27)) / (360 / 108)) + 1;
+    return { nakIdx: nakIdx, pada: pada };
+  }
+
+  function computeActiveDasha(moonDeg, birthDate, targetDate) {
+    const nakSpan = 360 / 27;
+    const nakIdx = Math.floor(moonDeg / nakSpan);
+    const fracRem = 1 - (moonDeg % nakSpan) / nakSpan;
+    const startLord = NAKSHATRAS[nakIdx].lord;
+    const startOrderIdx = VIMSHOTTARI_ORDER.findIndex(function (x) { return x.lord === startLord; });
+    const yearMs = 365.2425 * 86400 * 1000;
+
+    let cursor = new Date(birthDate.getTime());
+    for (let i = 0; i < 18; i++) {
+      const mdObj = VIMSHOTTARI_ORDER[(startOrderIdx + i) % 9];
+      const mdYears = i === 0 ? mdObj.years * fracRem : mdObj.years;
+      const mdEnd = new Date(cursor.getTime() + mdYears * yearMs);
+
+      if (targetDate >= cursor && targetDate < mdEnd) {
+        const mdFullStart = i === 0 ? new Date(mdEnd.getTime() - mdObj.years * yearMs) : cursor;
+        const mdIdx = VIMSHOTTARI_ORDER.findIndex(function (x) { return x.lord === mdObj.lord; });
+        let adCursor = new Date(mdFullStart.getTime());
+
+        for (let j = 0; j < 9; j++) {
+          const adObj = VIMSHOTTARI_ORDER[(mdIdx + j) % 9];
+          const adYears = (mdObj.years * adObj.years) / 120;
+          const adEnd = new Date(adCursor.getTime() + adYears * yearMs);
+
+          if (targetDate >= adCursor && targetDate < adEnd) {
+            const adIdx = VIMSHOTTARI_ORDER.findIndex(function (x) { return x.lord === adObj.lord; });
+            let pdCursor = new Date(adCursor.getTime());
+
+            for (let k = 0; k < 9; k++) {
+              const pdObj = VIMSHOTTARI_ORDER[(adIdx + k) % 9];
+              const pdYears = (adYears * pdObj.years) / 120;
+              const pdEnd = new Date(pdCursor.getTime() + pdYears * yearMs);
+              if (targetDate >= pdCursor && targetDate < pdEnd) {
+                return {
+                  md: mdObj.lord,
+                  ad: adObj.lord,
+                  pd: pdObj.lord,
+                  mdEnd: mdEnd.toISOString().slice(0, 10),
+                  adEnd: adEnd.toISOString().slice(0, 10),
+                  pdEnd: pdEnd.toISOString().slice(0, 10)
+                };
+              }
+              pdCursor = pdEnd;
+            }
+          }
+          adCursor = adEnd;
+        }
+      }
+      cursor = mdEnd;
+    }
+    return { md: startLord, ad: startLord, pd: startLord, mdEnd: "-", adEnd: "-", pdEnd: "-" };
+  }
+
+  function evaluateGocharMonth(moonRashiIdx, transitPlanets) {
+    const occupiedHouses = {};
+    Object.entries(transitPlanets).forEach(function (entry) {
+      const graha = entry[0];
+      const deg = entry[1];
+      const rIdx = Math.floor(deg / 30);
+      const house = ((rIdx - moonRashiIdx + 12) % 12) + 1;
+      occupiedHouses[graha] = { rashiIdx: rIdx, house: house };
+    });
+
+    const houseOccupants = {};
+    Object.entries(occupiedHouses).forEach(function (entry) {
+      const graha = entry[0];
+      const info = entry[1];
+      if (!houseOccupants[info.house]) houseOccupants[info.house] = [];
+      houseOccupants[info.house].push(graha);
+    });
+
+    let score = 0;
+    const details = {};
+
+    Object.entries(occupiedHouses).forEach(function (entry) {
+      const graha = entry[0];
+      const info = entry[1];
+      const rule = GOCHAR_RULES[graha];
+      const isFavorable = rule.good.includes(info.house);
+      const vedhaHouse = rule.vedha[info.house];
+      let hasVedha = false;
+
+      if (isFavorable && vedhaHouse && houseOccupants[vedhaHouse]) {
+        const blockers = houseOccupants[vedhaHouse].filter(function (b) {
+          if (graha === "Sun" && b === "Saturn") return false;
+          if (graha === "Saturn" && b === "Sun") return false;
+          if (graha === "Moon" && b === "Mercury") return false;
+          if (graha === "Mercury" && b === "Moon") return false;
+          return true;
+        });
+        if (blockers.length > 0) hasVedha = true;
+      }
+
+      const netGood = isFavorable && !hasVedha;
+      const weight = ["Jupiter", "Saturn", "Rahu", "Ketu"].includes(graha) ? 2 : 1;
+      score += netGood ? weight : -weight * 0.5;
+      details[graha] = { house: info.house, rashiIdx: info.rashiIdx, favorable: isFavorable, vedha: hasVedha };
+    });
+
+    return { score: score, details: details };
+  }
+
+  function escapeXml(str) {
+    return String(str).replace(/[<>&'"]/g, function (c) {
+      return { "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;" }[c];
+    });
+  }
+
+  function buildOdiaBhavaSvg(opts) {
+    const lang = currentLang;
+    const buckets = Array.from({ length: 12 }, function () { return []; });
+    buckets[0].push({ text: lang === "or" ? "ଲଗ୍ନ" : "La", type: "lagna" });
+
+    Object.entries(opts.planets).forEach(function (entry) {
+      const g = entry[0];
+      const deg = entry[1];
+      const rIdx = Math.floor(deg / 30);
+      const houseIdx = (rIdx - opts.lagnaIdx + 12) % 12;
+      const label = lang === "or" ? GRAHAS[g].or : GRAHAS[g].abbrEn;
+      const rMark = opts.retroFlags[g] && g !== "Rahu" && g !== "Ketu" ? "*" : "";
+      buckets[houseIdx].push({ text: label + rMark, type: opts.isTransit ? "transit" : "natal" });
+    });
+
+    const chambers = [
+      { h: 0, lx: 376, ly: 82, px: 374, py: 104, w: 80 },
+      { h: 1, lx: 325, ly: 18, px: 325, py: 44, w: 80 },
+      { h: 2, lx: 210, ly: 20, px: 210, py: 54, w: 125 },
+      { h: 3, lx: 92, ly: 18, px: 96, py: 44, w: 80 },
+      { h: 4, lx: 42, ly: 82, px: 45, py: 104, w: 80 },
+      { h: 5, lx: 70, ly: 162, px: 70, py: 194, w: 125 },
+      { h: 6, lx: 44, ly: 300, px: 46, py: 322, w: 80 },
+      { h: 7, lx: 95, ly: 364, px: 95, py: 386, w: 80 },
+      { h: 8, lx: 210, ly: 302, px: 210, py: 334, w: 125 },
+      { h: 9, lx: 325, ly: 364, px: 325, py: 386, w: 80 },
+      { h: 10, lx: 376, ly: 300, px: 374, py: 322, w: 80 },
+      { h: 11, lx: 350, ly: 162, px: 350, py: 194, w: 125 }
+    ];
+
+    let itemsSvg = "";
+    chambers.forEach(function (c) {
+      const houseNum = c.h + 1;
+      const rashiIdx = (opts.lagnaIdx + c.h) % 12;
+      const rName = lang === "or" ? RASHIS[rashiIdx].or : RASHIS[rashiIdx].shortEn;
+      itemsSvg += '<text x="' + c.lx + '" y="' + c.ly + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7c6f60">' + houseNum + ' • ' + rName + '</text>';
+
+      const list = buckets[c.h];
+      if (list.length > 0) {
+        const perLine = c.w < 100 ? 2 : 3;
+        for (let i = 0; i < list.length; i += perLine) {
+          const slice = list.slice(i, i + perLine);
+          const lineY = c.py + Math.floor(i / perLine) * 16;
+          const tspans = slice.map(function (item, idx) {
+            const color = item.type === "lagna" ? "#9e3b2b" : item.type === "transit" ? "#1d5c5a" : "#231f1d";
+            const weight = item.type === "lagna" ? "800" : "700";
+            return '<tspan fill="' + color + '" font-weight="' + weight + '">' + (idx > 0 ? " " : "") + item.text + '</tspan>';
+          }).join("");
+          itemsSvg += '<text x="' + c.px + '" y="' + lineY + '" text-anchor="middle" font-size="12" font-family="system-ui, sans-serif">' + tspans + '</text>';
+        }
+      }
+    });
+
+    return (
+      '<svg viewBox="0 0 420 420" class="odia-svg" xmlns="http://www.w3.org/2000/svg">' +
+      '<line x1="140" y1="0" x2="140" y2="420" stroke="#9a6b26" stroke-width="1.5"/>' +
+      '<line x1="280" y1="0" x2="280" y2="420" stroke="#9a6b26" stroke-width="1.5"/>' +
+      '<line x1="0" y1="140" x2="420" y2="140" stroke="#9a6b26" stroke-width="1.5"/>' +
+      '<line x1="0" y1="280" x2="420" y2="280" stroke="#9a6b26" stroke-width="1.5"/>' +
+      '<line x1="0" y1="0" x2="140" y2="140" stroke="#9a6b26" stroke-width="1.4"/>' +
+      '<line x1="420" y1="0" x2="280" y2="140" stroke="#9a6b26" stroke-width="1.4"/>' +
+      '<line x1="0" y1="420" x2="140" y2="280" stroke="#9a6b26" stroke-width="1.4"/>' +
+      '<line x1="420" y1="420" x2="280" y2="280" stroke="#9a6b26" stroke-width="1.4"/>' +
+      '<rect x="141" y="141" width="138" height="138" fill="#f5efe2"/>' +
+      '<text x="210" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="#231f1d">' + escapeXml(opts.centerTitle) + '</text>' +
+      '<text x="210" y="216" text-anchor="middle" font-size="10.5" fill="#6b6259" font-family="system-ui, sans-serif">' + escapeXml(opts.centerSub1) + '</text>' +
+      '<text x="210" y="235" text-anchor="middle" font-size="11" font-weight="700" fill="#1d5c5a" font-family="system-ui, sans-serif">' + escapeXml(opts.centerSub2) + '</text>' +
+      itemsSvg +
+      '</svg>'
+    );
+  }
+
+  function renderSphutaTable(p) {
+    const lang = currentLang;
+    const tbody = document.getElementById("sphutaTableBody");
+    tbody.innerHTML = "";
+
+    const rows = [
+      { key: "Lagna", name: lang === "or" ? "ଲଗ୍ନ (Asc)" : "Lagna (Ascendant)", deg: p.lagnaDeg, retro: false }
+    ];
+    Object.entries(p.natalPlanets).forEach(function (entry) {
+      rows.push({ key: entry[0], name: GRAHAS[entry[0]][lang], deg: entry[1], retro: p.retroFlags[entry[0]] });
+    });
+
+    rows.forEach(function (row) {
+      const rIdx = Math.floor(row.deg / 30);
+      const np = getNakPada(row.deg);
+      const hLagna = ((rIdx - p.lagnaRashiIdx + 12) % 12) + 1;
+      const hMoon = ((rIdx - p.moonRashiIdx + 12) % 12) + 1;
+
+      const motionHtml = row.key === "Lagna"
+        ? '<span class="tag-direct">Ascendant</span>'
+        : (row.key === "Rahu" || row.key === "Ketu")
+          ? '<span class="tag-retro">Always [R]</span>'
+          : row.retro
+            ? '<span class="tag-retro">Vakri [R]</span>'
+            : '<span class="tag-direct">Margi</span>';
+
+      const tr = document.createElement("tr");
+      tr.innerHTML =
+        "<td><strong>" + row.name + "</strong></td>" +
+        "<td>" + (lang === "or" ? RASHIS[rIdx].or : RASHIS[rIdx].en) + "</td>" +
+        "<td>" + formatDeg(row.deg) + "</td>" +
+        "<td>" + NAKSHATRAS[np.nakIdx][lang] + " (P-" + np.pada + ")</td>" +
+        "<td>H" + hLagna + "</td>" +
+        "<td>H" + hMoon + "</td>" +
+        "<td>" + motionHtml + "</td>";
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderMonths(p) {
+    const container = document.getElementById("monthsContainer");
+    container.innerHTML = "";
+
+    p.months.forEach(function (m) {
+      const sc = m.gochar.score;
+      let cls = "mixed";
+      let status = currentLang === "or" ? "ମଧ୍ୟମ" : "Balanced";
+      if (sc >= 3) { cls = "good"; status = currentLang === "or" ? "ଶୁଭ" : "Favorable"; }
+      else if (sc <= -1) { cls = "caution"; status = currentLang === "or" ? "ସତର୍କତା" : "Caution"; }
+
+      const jup = m.gochar.details.Jupiter;
+      const sat = m.gochar.details.Saturn;
+      const rahu = m.gochar.details.Rahu;
+
+      const card = document.createElement("div");
+      card.className = "month-card";
+      card.innerHTML =
+        '<div class="month-head"><span>' + m.label + '</span><span class="badge ' + cls + '">' + status + ' (' + (sc > 0 ? "+" : "") + sc.toFixed(1) + ')</span></div>' +
+        '<div class="dasha-mini">Dasha: ' + m.dasha.md + '-' + m.dasha.ad + '-' + m.dasha.pd + '</div>' +
+        '<div class="gochar-lines">' +
+        '• <strong>Guru:</strong> H' + jup.house + ' ' + (jup.vedha ? "(Vedha Blocked)" : jup.favorable ? "(Supportive)" : "(Neutral)") + '<br/>' +
+        '• <strong>Shani:</strong> H' + sat.house + ' ' + (sat.vedha ? "(Vedha Blocked)" : sat.favorable ? "(Strong)" : "(Karmic Discipline)") + '<br/>' +
+        '• <strong>Rahu:</strong> H' + rahu.house + ' ' + (rahu.favorable ? "(Expansion)" : "(Unsettled)") +
+        '</div>';
+      container.appendChild(card);
+    });
+  }
+
+  function renderClassicalSynthesis(p) {
+    const m0 = p.months[0];
+    const lagnaLord = RASHIS[p.lagnaRashiIdx].lord;
+    const rashiLord = RASHIS[p.moonRashiIdx].lord;
+    const jupH = m0.gochar.details.Jupiter.house;
+    const satH = m0.gochar.details.Saturn.house;
+
+    const bestMonths = p.months.filter(function (m) { return m.gochar.score >= 3; }).map(function (m) { return m.label; }).join(", ") || "Steady across the 12-month cycle";
+    const cautionMonths = p.months.filter(function (m) { return m.gochar.score <= -1; }).map(function (m) { return m.label; }).join(", ") || "No severe Vedha-locked months";
+
+    const domains = currentLang === "or"
+      ? [
+          {
+            title: "କର୍ମ ଓ ବୃତ୍ତି (Career & 10th Bhava)",
+            text: RASHIS[p.lagnaRashiIdx].or + " ଲଗ୍ନ ଓ " + m0.dasha.md + "-" + m0.dasha.ad + " ଦଶା ପ୍ରଭାବରେ ବୃତ୍ତିଗତ ସ୍ଥିରତା ବୃଦ୍ଧି ପାଇବ। ଶନିଙ୍କ ଗୋଚର (" + satH + "ମ ଭାବ) କଠିନ ପରିଶ୍ରମର ଦୀର୍ଘକାଳୀନ ଫଳ ଦେବ।"
+          },
+          {
+            title: "ଅର୍ଥ ଓ ସଞ୍ଚୟ (Wealth & Dhana Yoga)",
+            text: "ବୃହସ୍ପତିଙ୍କ ଗୋଚର ଜନ୍ମ ରାଶିରୁ " + jupH + "ମ ଭାବରେ ରହିଛି। ଶୁଭ ମାସଗୁଡ଼ିକରେ (" + bestMonths + ") ନୂତନ ପୁଞ୍ଜି ନିବେଶ ଓ ଆର୍ଥିକ ଯୋଜନା ସଫଳ ହେବ।"
+          },
+          {
+            title: "ସ୍ୱାସ୍ଥ୍ୟ ଓ ମାନସିକ ଶାନ୍ତି (Health & Vitality)",
+            text: "ଲଗ୍ନାଧିପତି " + GRAHAS[lagnaLord].or + " ଓ ରାଶିପତି " + GRAHAS[rashiLord].or + "ଙ୍କ ସ୍ଥିତି ଅନୁଯାୟୀ ନିୟମିତ ଦିନଚର୍ଯ୍ୟା ଓ ସାତ୍ତ୍ୱିକ ଆହାର ରକ୍ଷା କରନ୍ତୁ।"
+          },
+          {
+            title: "ପରିବାର ଓ ସମ୍ପର୍କ (Family & Domestic Harmony)",
+            text: "ସତର୍କ ମାସଗୁଡ଼ିକରେ (" + cautionMonths + ") କଥାବାର୍ତ୍ତାରେ ସଂଯମ ରଖନ୍ତୁ ଏବଂ ଗୁରୁଜନଙ୍କ ପରାମର୍ଶ ଗ୍ରହଣ କରନ୍ତୁ।"
+          }
+        ]
+      : [
+          {
+            title: "Career & Karma (10th Bhava & Lagna Lord)",
+            text: "With " + RASHIS[p.lagnaRashiIdx].shortEn + " Lagna (Lord: " + lagnaLord + ") operating under " + m0.dasha.md + "-" + m0.dasha.ad + " Dasha, professional momentum depends on disciplined execution. Saturn transiting H" + satH + " from Moon rewards structured, long-term commitments over impulsive pivots."
+          },
+          {
+            title: "Wealth & Prosperity (2nd / 11th Bhava)",
+            text: "Jupiter transits H" + jupH + " from Janma Rashi (" + RASHIS[p.moonRashiIdx].shortEn + "). Prioritize major financial commitments, asset expansion, and negotiations during peak Gochar windows: " + bestMonths + "."
+          },
+          {
+            title: "Health & Vitality (Lagna & 6th Bhava)",
+            text: "Balance the active " + m0.dasha.md + " Mahadasha energy with consistent sleep and digestive discipline, especially during consolidation windows (" + cautionMonths + ")."
+          },
+          {
+            title: "Family & Relationships (4th / 7th Bhava)",
+            text: "Chandra Rashi Lord " + rashiLord + " anchors emotional equilibrium. Open communication and patience during Rahu/Saturn transit shifts keep domestic harmony steady."
+          }
+        ];
+
+    document.getElementById("domainCards").innerHTML = domains.map(function (d) {
+      return '<div class="domain-card"><h4>' + d.title + '</h4><p>' + d.text + '</p></div>';
+    }).join("");
+
+    if (currentLang === "or") {
+      document.getElementById("reportBody").textContent =
+        "ନାମ: " + p.name + " | ଲଗ୍ନ: " + RASHIS[p.lagnaRashiIdx].or + " (" + formatDeg(p.lagnaDeg) + ") | ଜନ୍ମ ରାଶି: " + RASHIS[p.moonRashiIdx].or + "\n" +
+        "ନକ୍ଷତ୍ର: " + NAKSHATRAS[p.nakIdx].or + " (ପାଦ " + p.pada + ") | ଦଶା: " + GRAHAS[m0.dasha.md].or + " - " + GRAHAS[m0.dasha.ad].or + " - " + GRAHAS[m0.dasha.pd].or + "\n\n" +
+        "• ଶୁଭ ଗୋଚର ମାସ: " + bestMonths + "\n" +
+        "• ସତର୍କ ମାସ: " + cautionMonths + "\n" +
+        "• ଜଗନ୍ନାଥ ପଞ୍ଜିକା ପ୍ରତିକାର: ପ୍ରତି ଶନିବାର ଶ୍ରୀ ହନୁମାନ ଚାଳିଶା ପାଠ କରନ୍ତୁ, ଗୁରୁବାର ଦିନ ଶ୍ରୀ ବିଷ୍ଣୁ ସହସ୍ରନାମ ଶ୍ରବଣ କରନ୍ତୁ ଏବଂ ଗରିବଙ୍କୁ ଅନ୍ନ ଦାନ କରନ୍ତୁ।";
+    } else {
+      document.getElementById("reportBody").textContent =
+        "Jataka: " + p.name + " | Lagna: " + RASHIS[p.lagnaRashiIdx].en + " (" + formatDeg(p.lagnaDeg) + ") | Janma Rashi: " + RASHIS[p.moonRashiIdx].en + "\n" +
+        "Janma Nakshatra: " + NAKSHATRAS[p.nakIdx].en + " Pada " + p.pada + " | Active Dasha: " + m0.dasha.md + " MD -> " + m0.dasha.ad + " AD -> " + m0.dasha.pd + " PD\n\n" +
+        "• Peak Gochar Windows: " + bestMonths + "\n" +
+        "• Consolidation / Caution Windows: " + cautionMonths + "\n" +
+        "• Jagannath Panji Shanti Remedies: Recite Vishnu Sahasranama on Thursdays to strengthen Jupiter's blessings, light a sesame oil lamp on Saturdays for Shani pacification, and offer water to Surya at sunrise.";
+    }
+  }
+
+  function renderAll(p) {
+    const lang = currentLang;
+    const m0 = p.months[0];
+
+    document.getElementById("ayanTag").textContent =
+      p.system === "jagannath" ? "Jagannath Panjika (Surya Siddhanta)" : "Lahiri Chitrapaksha Sidereal";
+
+    document.getElementById("activeDashaChain").textContent =
+      GRAHAS[m0.dasha.md][lang] + " MD -> " + GRAHAS[m0.dasha.ad][lang] + " AD -> " + GRAHAS[m0.dasha.pd][lang] + " PD";
+    document.getElementById("activeDashaDates").textContent =
+      lang === "or"
+        ? "ମହାଦଶା ସମାପ୍ତି: " + m0.dasha.mdEnd + " | ଅନ୍ତର୍ଦଶା ସମାପ୍ତି: " + m0.dasha.adEnd
+        : "Mahadasha Ends: " + m0.dasha.mdEnd + " • Antardasha Ends: " + m0.dasha.adEnd + " • Pratyantar Ends: " + m0.dasha.pdEnd;
+
+    document.getElementById("lagnaRashiVal").textContent = lang === "or" ? RASHIS[p.lagnaRashiIdx].or : RASHIS[p.lagnaRashiIdx].en;
+    document.getElementById("lagnaDegVal").textContent = formatDeg(p.lagnaDeg) + " (" + RASHIS[p.lagnaRashiIdx].lord + ")";
+
+    document.getElementById("moonRashiVal").textContent = lang === "or" ? RASHIS[p.moonRashiIdx].or : RASHIS[p.moonRashiIdx].en;
+    document.getElementById("moonDegVal").textContent = formatDeg(p.moonDeg);
+
+    document.getElementById("nakshatraVal").textContent = NAKSHATRAS[p.nakIdx][lang];
+    document.getElementById("padaVal").textContent = "Pada " + p.pada + " • Lord: " + GRAHAS[NAKSHATRAS[p.nakIdx].lord][lang];
+
+    const shaniH = m0.gochar.details.Saturn.house;
+    const guruH = m0.gochar.details.Jupiter.house;
+    let shaniLabel = "Shani: " + shaniH + "th from Moon";
+    if ([12, 1, 2].includes(shaniH)) shaniLabel += " (Sade Sati)";
+    if ([4, 8].includes(shaniH)) shaniLabel += " (Dhaiya)";
+    document.getElementById("shaniStatusVal").textContent = shaniLabel;
+    document.getElementById("guruStatusVal").textContent = "Guru: " + guruH + "th from Moon";
+
+    document.getElementById("odiaNatalSvgWrap").innerHTML = buildOdiaBhavaSvg({
+      planets: p.natalPlanets,
+      retroFlags: p.retroFlags,
+      lagnaIdx: p.lagnaRashiIdx,
+      centerTitle: p.name,
+      centerSub1: p.dob + " • " + p.tob,
+      centerSub2: lang === "or" ? "ଲଗ୍ନ: " + RASHIS[p.lagnaRashiIdx].or : "Lagna: " + RASHIS[p.lagnaRashiIdx].shortEn,
+      isTransit: false
+    });
+
+    document.getElementById("odiaTransitSvgWrap").innerHTML = buildOdiaBhavaSvg({
+      planets: m0.tPlanets,
+      retroFlags: {},
+      lagnaIdx: p.lagnaRashiIdx,
+      centerTitle: m0.label,
+      centerSub1: lang === "or" ? "ଜନ୍ମ ରାଶି: " + RASHIS[p.moonRashiIdx].or : "Janma Rashi: " + RASHIS[p.moonRashiIdx].shortEn,
+      centerSub2: m0.dasha.md + "-" + m0.dasha.ad,
+      isTransit: true
+    });
+
+    renderSphutaTable(p);
+    renderMonths(p);
+    renderClassicalSynthesis(p);
+  }
+
+  async function runAstrologyEngine() {
+    const name = document.getElementById("fullName").value.trim() || "Jataka";
+    const dob = document.getElementById("dob").value;
+    const tob = document.getElementById("tob").value || "12:00";
+    const startMonth = document.getElementById("startMonth").value;
+    const system = document.getElementById("ayanamsaType").value;
+    const overrideVal = document.getElementById("lagnaOverride").value;
+    const coordParts = document.getElementById("coords").value.split(",").map(Number);
+    const errorBox = document.getElementById("errorBox");
+    errorBox.style.display = "none";
+
+    if (!dob || !startMonth || coordParts.length < 3 || coordParts.some(isNaN)) {
+      errorBox.textContent = "Please enter a valid Date of Birth, Starting Month, and Coordinates (Lat, Lon, TZ).";
+      errorBox.style.display = "block";
+      return;
+    }
+
+    const lat = coordParts[0];
+    const lon = coordParts[1];
+    const tz = coordParts[2];
+    const dobParts = dob.split("-").map(Number);
+    const tobParts = tob.split(":").map(Number);
+    const birthHourUT = tobParts[0] + tobParts[1] / 60 - tz;
+    const birthJD = toJulianDay(dobParts[0], dobParts[1], dobParts[2], birthHourUT);
+    const birthDateObj = new Date(Date.UTC(dobParts[0], dobParts[1] - 1, dobParts[2], tobParts[0], tobParts[1]));
+
+    const natalPlanets = computeSiderealPlanets(birthJD, system);
+    const retroFlags = computeMotionFlags(birthJD, system);
+    const computedLagnaDeg = computeLagna(birthJD, lat, lon, system);
+    const lagnaRashiIdx = overrideVal === "auto" ? Math.floor(computedLagnaDeg / 30) : Number(overrideVal);
+    const lagnaDeg = overrideVal === "auto" ? computedLagnaDeg : lagnaRashiIdx * 30 + (computedLagnaDeg % 30);
+
+    const moonDeg = natalPlanets.Moon;
+    const moonRashiIdx = Math.floor(moonDeg / 30);
+    const np = getNakPada(moonDeg);
+
+    const smParts = startMonth.split("-").map(Number);
+    const months = [];
+
+    for (let i = 0; i < 12; i++) {
+      const d = new Date(Date.UTC(smParts[0], smParts[1] - 1 + i, 15, 6, 0));
+      const mJD = toJulianDay(d.getUTCFullYear(), d.getUTCMonth() + 1, 15, 6);
+      const tPlanets = computeSiderealPlanets(mJD, system);
+      const gochar = evaluateGocharMonth(moonRashiIdx, tPlanets);
+      const dasha = computeActiveDasha(moonDeg, birthDateObj, d);
+      months.push({
+        label: d.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" }),
+        iso: d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0"),
+        tPlanets: tPlanets,
+        gochar: gochar,
+        dasha: dasha
+      });
+    }
+
+    const payload = {
+      name: name,
+      dob: dob,
+      tob: tob,
+      lat: lat,
+      lon: lon,
+      tz: tz,
+      system: system,
+      natalPlanets: natalPlanets,
+      retroFlags: retroFlags,
+      lagnaDeg: lagnaDeg,
+      lagnaRashiIdx: lagnaRashiIdx,
+      moonDeg: moonDeg,
+      moonRashiIdx: moonRashiIdx,
+      nakIdx: np.nakIdx,
+      pada: np.pada,
+      months: months
+    };
+
+    lastPayload = payload;
+    document.getElementById("loader").style.display = "block";
+    document.getElementById("result").style.display = "none";
+
+    renderAll(payload);
+
+    try {
+      const res = await fetch("/api/gochar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          lang: currentLang,
+          name: name,
+          janmaRashi: RASHIS[moonRashiIdx].en,
+          lagna: RASHIS[lagnaRashiIdx].en,
+          nakshatra: NAKSHATRAS[np.nakIdx].en + " Pada " + np.pada,
+          activeDasha: months[0].dasha,
+          months: months.map(function (m) {
+            return {
+              month: m.label,
+              dasha: m.dasha.md + "-" + m.dasha.ad + "-" + m.dasha.pd,
+              score: m.gochar.score,
+              jupiterHouse: m.gochar.details.Jupiter.house,
+              saturnHouse: m.gochar.details.Saturn.house,
+              rahuHouse: m.gochar.details.Rahu.house
+            };
+          })
+        })
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.report || data.analysis || data.text) {
+          document.getElementById("reportBody").textContent = data.report || data.analysis || data.text;
+        }
+      }
+    } catch (e) {
+      // Keeps local classical Jyotish synthesis if offline
+    } finally {
+      document.getElementById("loader").style.display = "none";
+      document.getElementById("result").style.display = "block";
+    }
+  }
+
+  document.getElementById("calcBtn").addEventListener("click", runAstrologyEngine);
+  document.getElementById("copyBtn").addEventListener("click", function () {
+    const text = document.getElementById("reportBody").textContent;
+    navigator.clipboard.writeText(text).then(function () {
+      alert("Full Jyotish Consultation Report copied!");
+    });
+  });
+  document.getElementById("printBtn").addEventListener("click", function () {
+    window.print();
+  });
+
+  // Auto-run once on page load so you immediately see the working chart & report
+  runAstrologyEngine();
+});
+</script>
+</body>
+</html>

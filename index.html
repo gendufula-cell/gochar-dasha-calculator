@@ -330,7 +330,6 @@
       background: var(--teal-bg);
       color: var(--teal);
     }
-    /* Detailed Monthly Prediction Cards */
     .months-list {
       display: flex;
       flex-direction: column;
@@ -748,6 +747,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function setLang(lang) {
     currentLang = lang;
+    document.getElementById("globalErr").style.display = "none";
     document.getElementById("btnEn").classList.toggle("active", lang === "en");
     document.getElementById("btnOr").classList.toggle("active", lang === "or");
     document.getElementById("uiTitle").textContent =
@@ -1207,6 +1207,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function buildDetailedMonthAnalysis(p, m) {
+    const lang = currentLang;
     const d = m.gochar.details;
     const jupH = d.Jupiter.house;
     const satH = d.Saturn.house;
@@ -1217,11 +1218,36 @@ document.addEventListener("DOMContentLoaded", function () {
     const rahH = d.Rahu.house;
     const md = m.dasha.md;
     const ad = m.dasha.ad;
-    const pd = m.dasha.pd;
     const lagnaName = RASHIS[p.lagnaRashiIdx].shortEn;
     const rashiName = RASHIS[p.moonRashiIdx].shortEn;
 
-    // 1. Office, Career, Job & Business
+    if (lang === "or") {
+      const mdOr = GRAHAS[md].or;
+      const adOr = GRAHAS[ad].or;
+      const careerOr = ([3, 6, 10, 11].includes(sunH) || [3, 6, 11].includes(satH) || [2, 5, 9, 11].includes(jupH))
+        ? "କାର୍ଯ୍ୟାଳୟ, ଚାକିରି ଓ ବ୍ୟବସାୟ କ୍ଷେତ୍ରରେ " + mdOr + " ମହାଦଶା ଓ " + adOr + " ଅନ୍ତର୍ଦଶା ସହିତ ରବି (H" + sunH + ") ଏବଂ ଶନି (H" + satH + ")ଙ୍କ ଗୋଚର ପଦୋନ୍ନତି, ନୂତନ ଦାୟିତ୍ୱ ଓ ବ୍ୟବସାୟିକ ବିସ୍ତାର ପାଇଁ ଅନୁକୂଳ ସୁଯୋଗ ସୃଷ୍ଟି କରୁଛି।"
+        : "କାର୍ଯ୍ୟାଳୟ, ଚାକିରି ଓ ବ୍ୟବସାୟରେ " + mdOr + "-" + adOr + " ଦଶା ପ୍ରଭାବରେ ଧୈର୍ଯ୍ୟ ଓ ଶୃଙ୍ଖଳାର ସହ କାର୍ଯ୍ୟ କରନ୍ତୁ। ଅଫିସ୍ ରାଜନୀତିରୁ ଦୂରେଇ ରୁହନ୍ତୁ ଏବଂ କାଗଜପତ୍ର ଭଲ ଭାବେ ଯାଞ୍ଚ କରନ୍ତୁ।";
+
+      const financeOr = ([2, 5, 9, 11].includes(jupH) && !d.Jupiter.vedha)
+        ? "ଆର୍ଥିକ ଓ ପୁଞ୍ଜି ନିବେଶ ଦୃଷ୍ଟିରୁ ବୃହସ୍ପତି ଜନ୍ମ ରାଶିରୁ " + jupH + "ମ ଭାବରେ ବେଧମୁକ୍ତ ରହିଥିବାରୁ ଆୟ ବୃଦ୍ଧି, ଦୀର୍ଘକାଳୀନ ନିବେଶ ଏବଂ ବକେୟା ଅର୍ଥ ପ୍ରାପ୍ତିର ଯୋଗ ରହିଛି।"
+        : "ଆର୍ଥିକ କ୍ଷେତ୍ରରେ ବୃହସ୍ପତି (H" + jupH + ") ଓ ବୁଧ (H" + merH + ")ଙ୍କ ସ୍ଥିତି ହେତୁ ଅଯଥା ଖର୍ଚ୍ଚ ନିୟନ୍ତ୍ରଣ କରନ୍ତୁ ଏବଂ ରିସ୍କଯୁକ୍ତ ନିବେଶରୁ ଦୂରେଇ ରୁହନ୍ତୁ।";
+
+      const familyOr = ([1, 2, 3, 4, 5, 8, 9, 11, 12].includes(venH) && !d.Venus.vedha)
+        ? "ଘରୋଇ ଜୀବନ, ଜୀବନସାଥୀ, ପ୍ରେମ ଓ ଦାମ୍ପତ୍ୟ ସମ୍ପର୍କରେ ଶୁକ୍ର (H" + venH + ")ଙ୍କ ଶୁଭ ପ୍ରଭାବ ପାରିବାରିକ ଶାନ୍ତି, ବୁଝାମଣା ଓ ଆନନ୍ଦ ବୃଦ୍ଧି କରିବ।"
+        : "ଘରୋଇ ପରିବେଶ, ଜୀବନସାଥୀ ଓ ଦାମ୍ପତ୍ୟ ଜୀବନରେ ଶୁକ୍ର (H" + venH + ") ଏବଂ ମଙ୍ଗଳ (H" + marH + ")ଙ୍କ ପ୍ରଭାବରୁ ସାମାନ୍ୟ ମତଭେଦ ହୋଇପାରେ; କଥାବାର୍ତ୍ତାରେ ସଂଯମ ରଖନ୍ତୁ।";
+
+      const eduOr = ([2, 4, 6, 8, 10, 11].includes(merH))
+        ? "ଶିକ୍ଷା, ପ୍ରତିଯୋଗିତାମୂଳକ ପରୀକ୍ଷା ଓ ନୂତନ ଦକ୍ଷତା ବିକାଶରେ ବୁଧ (H" + merH + ") ଏକାଗ୍ରତା ବଢ଼ାଇବେ। ସ୍ୱାସ୍ଥ୍ୟ ଓ ପାଚନ ତନ୍ତ୍ର ପ୍ରତି ଯତ୍ନଶୀଳ ରୁହନ୍ତୁ।"
+        : "ଶିକ୍ଷା ଓ ଅଧ୍ୟୟନରେ ନିୟମିତ ଅଭ୍ୟାସ ଆବଶ୍ୟକ। ମାନସିକ ଚାପ ଓ ଅନିୟମିତ ଖାଦ୍ୟପେୟରୁ ଦୂରେଇ ରୁହନ୍ତୁ।";
+
+      return {
+        narrative: careerOr + " " + financeOr + " " + familyOr + " " + eduOr,
+        focus: "କର୍ମକ୍ଷେତ୍ରରେ ଶୃଙ୍ଖଳା, ଦୀର୍ଘକାଳୀନ ଆର୍ଥିକ ଯୋଜନା, ପାରିବାରିକ ସମ୍ପର୍କର ମଜବୁତି ଏବଂ ନିୟମିତ ଅଧ୍ୟୟନ ଉପରେ ଧ୍ୟାନ ଦିଅନ୍ତୁ।",
+        avoid: "ଆବେଗପୂର୍ଣ୍ଣ ନିଷ୍ପତ୍ତି, ଅଯଥା ବିବାଦ, ବିନା ଯାଞ୍ଚରେ ପୁଞ୍ଜି ନିବେଶ ଏବଂ ସ୍ୱାସ୍ଥ୍ୟ ପ୍ରତି ଅବହେଳାରୁ ଦୂରେଇ ରୁହନ୍ତୁ।",
+        remedy: "ପ୍ରତି ଗୁରୁବାର ଶ୍ରୀ ବିଷ୍ଣୁ ସହସ୍ରନାମ ପାଠ ସହ ହଳଦିଆ ବସ୍ତୁ ଦାନ କରନ୍ତୁ, ଶନିବାର ଶ୍ରୀ ହନୁମାନ ଚାଳିଶା ପାଠ କରନ୍ତୁ ଏବଂ ପ୍ରତିଦିନ ସୂର୍ଯ୍ୟଙ୍କୁ ଅର୍ଘ୍ୟ ଅର୍ପଣ କରନ୍ତୁ।"
+      };
+    }
+
     let careerText = "";
     if ([3, 6, 10, 11].includes(sunH) || [3, 6, 11].includes(satH) || [2, 5, 9, 11].includes(jupH)) {
       careerText = "In your office, job, and business sphere, the combined influence of " + md + " Mahadasha and " + ad + " Antardasha with Sun in H" + sunH + " and Saturn in H" + satH + " from your Janma Rashi (" + rashiName + ") activates recognition, authority, and structured progress. Job seekers and salaried professionals can expect stronger visibility before seniors, key project assignments, or appraisal movement, while business owners find favorable momentum for client expansion and institutional contracts.";
@@ -1229,17 +1255,15 @@ document.addEventListener("DOMContentLoaded", function () {
       careerText = "In your office, job, and business sphere, " + md + "-" + ad + " Dasha operating alongside Sun in H" + sunH + " and Saturn in H" + satH + " from Moon calls for steady execution rather than abrupt workplace shifts. Avoid office politics, double-check documentation before signing business commitments, and focus on consolidating existing operations rather than launching untested ventures.";
     }
 
-    // 2. Finance & Investment
     let financeText = "";
     if ([2, 5, 9, 11].includes(jupH) && !d.Jupiter.vedha) {
-      financeText = "On the financial and investment front, Jupiter transiting H" + jupH + " unobstructed by Vedha opens constructive avenues for wealth accumulation, systematic SIPs, long-term equity/gold allocation, and recovery of pending dues.";
+      financeText = "On the financial and investment front, Jupiter transiting H" + jupH + " unobstructed by Vedha opens constructive avenues for wealth accumulation, systematic SIPs, long-term equity or gold allocation, and recovery of pending dues.";
     } else if (d.Jupiter.vedha) {
       financeText = "Financially, although Jupiter occupies H" + jupH + ", Vedha obstruction delays immediate windfalls; prioritize liquidity preservation, avoid speculative leverage, and restrict investments to capital-protected instruments.";
     } else {
       financeText = "Financially, with Jupiter in H" + jupH + " and Mercury in H" + merH + ", cash flow remains moderate with recurring household or professional overheads; budget conservatively and avoid high-risk short-term trading.";
     }
 
-    // 3. Domestic, Spouse, Love Life & Marriage Life
     let familyText = "";
     if ([1, 2, 3, 4, 5, 8, 9, 11, 12].includes(venH) && !d.Venus.vedha) {
       familyText = "In domestic, spouse, love, and marriage life, Venus in H" + venH + " fosters warmth, mutual understanding, and social harmony. Married couples experience supportive companionship and constructive home improvements, while singles in relationships see meaningful clarity and emotional bonding.";
@@ -1247,7 +1271,6 @@ document.addEventListener("DOMContentLoaded", function () {
       familyText = "In domestic life, spouse dynamics, love, and marriage, Venus in H" + venH + " paired with Mars in H" + marH + " and Rahu in H" + rahH + " can trigger minor ego friction or miscommunication; practice active listening with your partner and keep family elders' health on priority.";
     }
 
-    // 4. Education, Intellect & Health
     let eduHealthText = "";
     if ([2, 4, 6, 8, 10, 11].includes(merH)) {
       eduHealthText = "For education, competitive exams, skill upgrades, and research, Mercury in H" + merH + " sharpens analytical focus and memory retention. Maintain digestive discipline and regular sleep to keep vitality steady for " + lagnaName + " Lagna.";
@@ -1255,20 +1278,17 @@ document.addEventListener("DOMContentLoaded", function () {
       eduHealthText = "In education and skill development, Mercury in H" + merH + " requires structured revision schedules and distraction-free study blocks. Guard against mental fatigue, acidity, or irregular meal timings.";
     }
 
-    const narrative = careerText + " " + financeText + " " + familyText + " " + eduHealthText;
-
-    // Focus, Avoid & Remedies
     const focusItems = [];
-    if ([3, 6, 10, 11].includes(sunH)) focusItems.push("Leadership visibility, government/official approvals, and career pitches");
+    if ([3, 6, 10, 11].includes(sunH)) focusItems.push("Leadership visibility, government or official approvals, and career pitches");
     if ([2, 5, 9, 11].includes(jupH)) focusItems.push("Long-term wealth planning, advisory consultations, and higher learning");
     if ([1, 2, 3, 4, 5, 9, 11].includes(venH)) focusItems.push("Spousal bonding, creative branding, and domestic harmony");
     if ([2, 4, 6, 10, 11].includes(merH)) focusItems.push("Skill certification, accounting audits, and analytical negotiations");
     if (focusItems.length === 0) focusItems.push("Routine discipline, skill consolidation, debt reduction, and spiritual grounding");
 
     const avoidItems = [];
-    if ([4, 8, 12].includes(marH) || [1, 7, 8].includes(marH)) avoidItems.push("Impulsive arguments at office or home, rash driving, and hasty contracts");
-    if ([12, 1, 2, 4, 8].includes(satH)) avoidItems.push("Over-leveraging loans, neglecting health checkups, and delaying critical deadlines");
-    if ([4, 7, 8, 12].includes(rahuH)) avoidItems.push("Speculative investments, unverified business partnerships, and emotional overthinking");
+    if ([1, 4, 7, 8, 12].includes(marH)) avoidItems.push("Impulsive arguments at office or home, rash driving, and hasty contracts");
+    if ([1, 2, 4, 8, 12].includes(satH)) avoidItems.push("Over-leveraging loans, neglecting health checkups, and delaying critical deadlines");
+    if ([4, 7, 8, 12].includes(rahH)) avoidItems.push("Speculative investments, unverified business partnerships, and emotional overthinking");
     if (d.Jupiter.vedha || d.Sun.vedha) avoidItems.push("Expecting instant results without follow-up (Vedha obstruction active)");
     if (avoidItems.length === 0) avoidItems.push("Complacency, unnecessary luxury spending, and ignoring minor health signals");
 
@@ -1279,15 +1299,15 @@ document.addEventListener("DOMContentLoaded", function () {
     if (![3, 6, 11].includes(satH) || d.Saturn.vedha) {
       remedies.push("Light a sesame oil lamp on Saturdays and recite Hanuman Chalisa");
     }
-    if ([4, 7, 8, 12].includes(rahuH)) {
-      remedies.push("Offer black sesame or feed birds on Wednesdays/Saturdays to pacify Rahu-Ketu");
+    if ([4, 7, 8, 12].includes(rahH)) {
+      remedies.push("Offer black sesame or feed birds on Wednesdays or Saturdays to pacify Rahu-Ketu");
     }
     if (remedies.length === 0) {
       remedies.push("Offer Arghya water to Surya at sunrise and practice gratitude charity on Thursdays");
     }
 
     return {
-      narrative: narrative,
+      narrative: careerText + " " + financeText + " " + familyText + " " + eduHealthText,
       focus: focusItems.join("; ") + ".",
       avoid: avoidItems.join("; ") + ".",
       remedy: remedies.join("; ") + "."
@@ -1297,16 +1317,20 @@ document.addEventListener("DOMContentLoaded", function () {
   function renderMonths(p) {
     const container = document.getElementById("monthsContainer");
     container.innerHTML = "";
+    const lang = currentLang;
 
     p.months.forEach(function (m) {
       const sc = m.gochar.score;
       let cls = "mixed";
-      let status = currentLang === "or" ? "ମଧ୍ୟମ (Balanced)" : "Balanced";
-      if (sc >= 3) { cls = "good"; status = currentLang === "or" ? "ଶୁଭ (Favorable)" : "Favorable"; }
-      else if (sc <= -1) { cls = "caution"; status = currentLang === "or" ? "ସତର୍କତା (Caution)" : "Caution"; }
+      let status = lang === "or" ? "ମଧ୍ୟମ (Balanced)" : "Balanced";
+      if (sc >= 3) { cls = "good"; status = lang === "or" ? "ଶୁଭ (Favorable)" : "Favorable"; }
+      else if (sc <= -1) { cls = "caution"; status = lang === "or" ? "ସତର୍କତା (Caution)" : "Caution"; }
 
       const d = m.gochar.details;
       const analysis = buildDetailedMonthAnalysis(p, m);
+      const focusLbl = lang === "or" ? "କେଉଁଠି ଧ୍ୟାନ ଦେବେ (Where to Focus):" : "Where to Focus:";
+      const avoidLbl = lang === "or" ? "କ’ଣ ବର୍ଜନ କରିବେ (What to Avoid):" : "What to Avoid:";
+      const remLbl = lang === "or" ? "ମାସିକ ପ୍ରତିକାର (Monthly Shanti Remedies):" : "Monthly Shanti Remedies:";
 
       const card = document.createElement("div");
       card.className = "month-card";
@@ -1315,7 +1339,7 @@ document.addEventListener("DOMContentLoaded", function () {
           '<span class="month-title">' + m.label + '</span>' +
           '<span class="badge ' + cls + '">' + status + ' (Score: ' + (sc > 0 ? "+" : "") + sc.toFixed(1) + ')</span>' +
         '</div>' +
-        '<div class="dasha-mini">Active Dasha: ' + m.dasha.md + ' MD → ' + m.dasha.ad + ' AD → ' + m.dasha.pd + ' PD (PD ends ' + m.dasha.pdEnd + ')</div>' +
+        '<div class="dasha-mini">Active Dasha: ' + m.dasha.md + ' MD -> ' + m.dasha.ad + ' AD -> ' + m.dasha.pd + ' PD (PD ends ' + m.dasha.pdEnd + ')</div>' +
         '<div class="transit-strip">' +
           '<span class="t-chip"><strong>Guru:</strong> H' + d.Jupiter.house + (d.Jupiter.vedha ? " [Vedha]" : "") + '</span>' +
           '<span class="t-chip"><strong>Shani:</strong> H' + d.Saturn.house + (d.Saturn.vedha ? " [Vedha]" : "") + '</span>' +
@@ -1327,10 +1351,10 @@ document.addEventListener("DOMContentLoaded", function () {
         '</div>' +
         '<div class="month-narrative">' + analysis.narrative + '</div>' +
         '<div class="month-action-grid">' +
-          '<div class="focus-box"><strong>Where to Focus:</strong> ' + analysis.focus + '</div>' +
-          '<div class="avoid-box"><strong>What to Avoid:</strong> ' + analysis.avoid + '</div>' +
+          '<div class="focus-box"><strong>' + focusLbl + '</strong> ' + analysis.focus + '</div>' +
+          '<div class="avoid-box"><strong>' + avoidLbl + '</strong> ' + analysis.avoid + '</div>' +
         '</div>' +
-        '<div class="remedy-box"><strong>Monthly Shanti Remedies:</strong> ' + analysis.remedy + '</div>';
+        '<div class="remedy-box"><strong>' + remLbl + '</strong> ' + analysis.remedy + '</div>';
       container.appendChild(card);
     });
   }
@@ -1343,14 +1367,21 @@ document.addEventListener("DOMContentLoaded", function () {
     const bestMonths = p.months.filter(function (m) { return m.gochar.score >= 3; }).map(function (m) { return m.label; }).join(", ") || "Steady across the 12-month cycle";
     const cautionMonths = p.months.filter(function (m) { return m.gochar.score <= -1; }).map(function (m) { return m.label; }).join(", ") || "No severe Vedha-locked months";
 
-    const text =
-      "Jataka: " + p.name + " | Lagna: " + RASHIS[p.lagnaRashiIdx].en + " (" + formatDeg(p.lagnaDeg) + ") | Janma Rashi: " + RASHIS[p.moonRashiIdx].en + " (" + nakNum + "/" + rashiNum + " — " + NAKSHATRAS[p.nakIdx].en + " Pada " + p.pada + ")\n" +
-      "Janma Mahadasha at Birth: " + bd.lord + " Mahadasha (" + bd.totalYears + " Years) — Elapsed in Mother's Womb (Bhukta): " + bd.elapsed.years + "Y " + bd.elapsed.months + "M " + bd.elapsed.days + "D | Balance Remaining at Birth (Bhogya): " + bd.remaining.years + "Y " + bd.remaining.months + "M " + bd.remaining.days + "D (Ended " + bd.endDateStr + ")\n" +
-      "Current Forecast Dasha Stack: " + m0.dasha.md + " Mahadasha → " + m0.dasha.ad + " Antardasha → " + m0.dasha.pd + " Pratyantar\n\n" +
-      "Overall 12-Month Synthesis: Operating with " + RASHIS[p.lagnaRashiIdx].shortEn + " Lagna and " + RASHIS[p.moonRashiIdx].shortEn + " Janma Rashi under the " + m0.dasha.md + "-" + m0.dasha.ad + " planetary period, this 12-month cycle rewards strategic patience paired with timely execution during auspicious Gochar windows (" + bestMonths + "). Career, business expansion, and financial commitments gain maximum traction when Guru (Jupiter) and Shani (Saturn) transit Upachaya or Trikona houses free of Vedha obstruction, whereas consolidation months (" + cautionMonths + ") call for prudent risk management, clear communication with spouse and family, and disciplined health routines.\n\n" +
-      "— By the God's Grace, developed by Swapnanta Kumar and team";
-
-    document.getElementById("overallReportBody").textContent = text;
+    if (currentLang === "or") {
+      document.getElementById("overallReportBody").textContent =
+        "ନାମ: " + p.name + " | ଲଗ୍ନ: " + RASHIS[p.lagnaRashiIdx].or + " (" + formatDeg(p.lagnaDeg) + ") | ଜନ୍ମ ରାଶି: " + RASHIS[p.moonRashiIdx].or + " (" + nakNum + "/" + rashiNum + " — " + NAKSHATRAS[p.nakIdx].or + " ପାଦ " + p.pada + ")\n" +
+        "ଜନ୍ମ ମହାଦଶା: " + GRAHAS[bd.lord].or + " ମହାଦଶା (" + bd.totalYears + " ବର୍ଷ) — ଗର୍ଭରେ ଭୁକ୍ତ (Passed in Womb): " + bd.elapsed.years + " ବର୍ଷ " + bd.elapsed.months + " ମାସ " + bd.elapsed.days + " ଦିନ | ଜନ୍ମ ସମୟରେ ଭୋଗ୍ୟ (Remaining): " + bd.remaining.years + " ବର୍ଷ " + bd.remaining.months + " ମାସ " + bd.remaining.days + " ଦିନ (ସମାପ୍ତି: " + bd.endDateStr + ")\n" +
+        "ବର୍ତ୍ତମାନ ଦଶା କ୍ରମ: " + GRAHAS[m0.dasha.md].or + " ମହାଦଶା -> " + GRAHAS[m0.dasha.ad].or + " ଅନ୍ତର୍ଦଶା -> " + GRAHAS[m0.dasha.pd].or + " ପ୍ରତ୍ୟନ୍ତର ଦଶା\n\n" +
+        "ସାମଗ୍ରିକ ୧୨-ମାସିକ ସମୀକ୍ଷା: " + RASHIS[p.lagnaRashiIdx].or + " ଲଗ୍ନ ଏବଂ " + RASHIS[p.moonRashiIdx].or + " ଜନ୍ମ ରାଶି ସହିତ " + GRAHAS[m0.dasha.md].or + "-" + GRAHAS[m0.dasha.ad].or + " ଦଶା ପ୍ରଭାବରେ ଏହି ୧୨ ମାସ ଧୈର୍ଯ୍ୟ ଓ ସଠିକ୍ ଯୋଜନାର ଫଳ ଦେବ। ଶୁଭ ଗୋଚର ମାସଗୁଡ଼ିକରେ (" + bestMonths + ") ଚାକିରି, ବ୍ୟବସାୟ ଓ ଆର୍ଥିକ ନିବେଶରେ ଉନ୍ନତି ହେବ ଏବଂ ସତର୍କ ମାସଗୁଡ଼ିକରେ (" + cautionMonths + ") ପାରିବାରିକ ସମ୍ପର୍କ ଓ ସ୍ୱାସ୍ଥ୍ୟ ପ୍ରତି ବିଶେଷ ଯତ୍ନ ନେବା ଆବଶ୍ୟକ।\n\n" +
+        "— ଭଗବାନଙ୍କ କୃପାରୁ, ସ୍ୱପ୍ନାନ୍ତ କୁମାର ଏବଂ ଦଳ ଦ୍ୱାରା ବିକଶିତ (By the God's Grace, developed by Swapnanta Kumar and team)";
+    } else {
+      document.getElementById("overallReportBody").textContent =
+        "Jataka: " + p.name + " | Lagna: " + RASHIS[p.lagnaRashiIdx].en + " (" + formatDeg(p.lagnaDeg) + ") | Janma Rashi: " + RASHIS[p.moonRashiIdx].en + " (" + nakNum + "/" + rashiNum + " — " + NAKSHATRAS[p.nakIdx].en + " Pada " + p.pada + ")\n" +
+        "Janma Mahadasha at Birth: " + bd.lord + " Mahadasha (" + bd.totalYears + " Years) — Elapsed in Mother's Womb (Bhukta): " + bd.elapsed.years + "Y " + bd.elapsed.months + "M " + bd.elapsed.days + "D | Balance Remaining at Birth (Bhogya): " + bd.remaining.years + "Y " + bd.remaining.months + "M " + bd.remaining.days + "D (Ended " + bd.endDateStr + ")\n" +
+        "Current Forecast Dasha Stack: " + m0.dasha.md + " Mahadasha -> " + m0.dasha.ad + " Antardasha -> " + m0.dasha.pd + " Pratyantar\n\n" +
+        "Overall 12-Month Synthesis: Operating with " + RASHIS[p.lagnaRashiIdx].shortEn + " Lagna and " + RASHIS[p.moonRashiIdx].shortEn + " Janma Rashi under the " + m0.dasha.md + "-" + m0.dasha.ad + " planetary period, this 12-month cycle rewards strategic patience paired with timely execution during auspicious Gochar windows (" + bestMonths + "). Career, business expansion, and financial commitments gain maximum traction when Guru (Jupiter) and Shani (Saturn) transit Upachaya or Trikona houses free of Vedha obstruction, whereas consolidation months (" + cautionMonths + ") call for prudent risk management, clear communication with spouse and family, and disciplined health routines.\n\n" +
+        "— By the God's Grace, developed by Swapnanta Kumar and team";
+    }
   }
 
   function renderAll(p) {
@@ -1388,9 +1419,8 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("shaniStatusVal").textContent = shaniLabel;
     document.getElementById("guruStatusVal").textContent = "Guru: H" + guruH + " from Moon";
 
-    // Birth Mahadasha (Bhukta in Womb & Bhogya Balance)
     document.getElementById("bdMain").textContent =
-      "Born in " + NAKSHATRAS[p.nakIdx].en + " Nakshatra (#" + nakNum + ") → Janma Mahadasha Lord: " + GRAHAS[bd.lord][lang] + " (" + bd.totalYears + " Years Total)";
+      "Born in " + NAKSHATRAS[p.nakIdx].en + " Nakshatra (#" + nakNum + ") -> Janma Mahadasha Lord: " + GRAHAS[bd.lord][lang] + " (" + bd.totalYears + " Years Total)";
     document.getElementById("bdElapsed").innerHTML =
       "<strong>Passed in Mother's Womb (Bhukta):</strong> " + bd.elapsed.years + " Years, " + bd.elapsed.months + " Months, " + bd.elapsed.days + " Days";
     document.getElementById("bdRemaining").innerHTML =

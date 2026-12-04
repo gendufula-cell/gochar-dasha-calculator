@@ -594,12 +594,12 @@
     <div class="chakras-dual">
       <div class="chakra-box">
         <div class="chakra-heading" id="natalChartTitle">Janma Kundali (Lagna Chart)</div>
-        <div class="chakra-sub" id="natalChartSub">12-Bhava Eastern Layout • Bhava 1 (Lagna) Top-Right</div>
+        <div class="chakra-sub" id="natalChartSub">Rashi-Fixed Eastern Odia Layout • Houses from Lagna</div>
         <div id="odiaNatalSvgWrap"></div>
       </div>
       <div class="chakra-box">
         <div class="chakra-heading" id="transitChartTitle">Gochar Chakra (Starting Month Transits)</div>
-        <div class="chakra-sub" id="transitChartSub">Transit Grahas mapped across your 12 Bhavas</div>
+        <div class="chakra-sub" id="transitChartSub">Rashi-Fixed Eastern Odia Layout • Houses from Janma Rashi</div>
         <div id="odiaTransitSvgWrap"></div>
       </div>
     </div>
@@ -1094,44 +1094,49 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // Rashi-Fixed Eastern Odia Kundali Chakra (Mesha=0 fixed Top-Center, counter-clockwise)
   function buildOdiaBhavaSvg(opts) {
     const lang = currentLang;
     const buckets = Array.from({ length: 12 }, function () { return []; });
-    buckets[0].push({ text: lang === "or" ? "ଲଗ୍ନ" : "La", type: "lagna" });
+    const anchorIdx = opts.anchorIdx;
+
+    if (!opts.isTransit) {
+      buckets[opts.lagnaIdx].push({ text: lang === "or" ? "ଲଗ୍ନ" : "La", type: "lagna" });
+    } else {
+      buckets[opts.moonIdx].push({ text: lang === "or" ? "ଜ.ରାଶି" : "J.Mo", type: "lagna" });
+    }
 
     Object.entries(opts.planets).forEach(function (entry) {
       const g = entry[0];
       const deg = entry[1];
       const rIdx = Math.floor(deg / 30);
-      const houseIdx = (rIdx - opts.lagnaIdx + 12) % 12;
       const label = lang === "or" ? GRAHAS[g].or : GRAHAS[g].abbrEn;
       const rMark = opts.retroFlags[g] && g !== "Rahu" && g !== "Ketu" ? "*" : "";
-      buckets[houseIdx].push({ text: label + rMark, type: opts.isTransit ? "transit" : "natal" });
+      buckets[rIdx].push({ text: label + rMark, type: opts.isTransit ? "transit" : "natal" });
     });
 
     const chambers = [
-      { h: 0, lx: 376, ly: 82, px: 374, py: 104, w: 80 },
-      { h: 1, lx: 325, ly: 18, px: 325, py: 44, w: 80 },
-      { h: 2, lx: 210, ly: 20, px: 210, py: 54, w: 125 },
-      { h: 3, lx: 92, ly: 18, px: 96, py: 44, w: 80 },
-      { h: 4, lx: 42, ly: 82, px: 45, py: 104, w: 80 },
-      { h: 5, lx: 70, ly: 162, px: 70, py: 194, w: 125 },
-      { h: 6, lx: 44, ly: 300, px: 46, py: 322, w: 80 },
-      { h: 7, lx: 95, ly: 364, px: 95, py: 386, w: 80 },
-      { h: 8, lx: 210, ly: 302, px: 210, py: 334, w: 125 },
-      { h: 9, lx: 325, ly: 364, px: 325, py: 386, w: 80 },
-      { h: 10, lx: 376, ly: 300, px: 374, py: 322, w: 80 },
-      { h: 11, lx: 350, ly: 162, px: 350, py: 194, w: 125 }
+      { r: 0,  lx: 210, ly: 20,  px: 210, py: 54,  w: 125 },
+      { r: 1,  lx: 92,  ly: 18,  px: 96,  py: 44,  w: 80  },
+      { r: 2,  lx: 42,  ly: 82,  px: 45,  py: 104, w: 80  },
+      { r: 3,  lx: 70,  ly: 162, px: 70,  py: 194, w: 125 },
+      { r: 4,  lx: 44,  ly: 300, px: 46,  py: 322, w: 80  },
+      { r: 5,  lx: 95,  ly: 364, px: 95,  py: 386, w: 80  },
+      { r: 6,  lx: 210, ly: 302, px: 210, py: 334, w: 125 },
+      { r: 7,  lx: 325, ly: 364, px: 325, py: 386, w: 80  },
+      { r: 8,  lx: 376, ly: 300, px: 374, py: 322, w: 80  },
+      { r: 9,  lx: 350, ly: 162, px: 350, py: 194, w: 125 },
+      { r: 10, lx: 376, ly: 82,  px: 374, py: 104, w: 80  },
+      { r: 11, lx: 325, ly: 18,  px: 325, py: 44,  w: 80  }
     ];
 
     let itemsSvg = "";
     chambers.forEach(function (c) {
-      const houseNum = c.h + 1;
-      const rashiIdx = (opts.lagnaIdx + c.h) % 12;
-      const rName = lang === "or" ? RASHIS[rashiIdx].or : RASHIS[rashiIdx].shortEn;
-      itemsSvg += '<text x="' + c.lx + '" y="' + c.ly + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7c6f60">' + houseNum + ' • ' + rName + '</text>';
+      const houseNum = ((c.r - anchorIdx + 12) % 12) + 1;
+      const rName = lang === "or" ? RASHIS[c.r].or : RASHIS[c.r].shortEn;
+      itemsSvg += '<text x="' + c.lx + '" y="' + c.ly + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7c6f60">' + rName + ' (H' + houseNum + ')</text>';
 
-      const list = buckets[c.h];
+      const list = buckets[c.r];
       if (list.length > 0) {
         const perLine = c.w < 100 ? 2 : 3;
         for (let i = 0; i < list.length; i += perLine) {
@@ -1435,6 +1440,8 @@ document.addEventListener("DOMContentLoaded", function () {
       planets: p.natalPlanets,
       retroFlags: p.retroFlags,
       lagnaIdx: p.lagnaRashiIdx,
+      moonIdx: p.moonRashiIdx,
+      anchorIdx: p.lagnaRashiIdx,
       centerTitle: p.name,
       centerSub1: p.dob + " • " + p.tob,
       nakRashiCode: nakRashiCode,
@@ -1446,6 +1453,8 @@ document.addEventListener("DOMContentLoaded", function () {
       planets: m0.tPlanets,
       retroFlags: {},
       lagnaIdx: p.lagnaRashiIdx,
+      moonIdx: p.moonRashiIdx,
+      anchorIdx: p.moonRashiIdx,
       centerTitle: m0.label,
       centerSub1: lang === "or" ? "ଜନ୍ମ ରାଶି: " + RASHIS[p.moonRashiIdx].or : "Rashi: " + RASHIS[p.moonRashiIdx].shortEn,
       nakRashiCode: nakRashiCode,

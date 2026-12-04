@@ -142,10 +142,8 @@
     #result { display: none; }
     .dasha-banner {
       background: var(--surface-alt);
-      border-left: 4px solid var(--gold);
       border: 1px solid var(--border);
-      border-left-width: 4px;
-      border-left-color: var(--gold);
+      border-left: 4px solid var(--gold);
       border-radius: 8px;
       padding: 15px 18px;
       margin-bottom: 20px;
@@ -360,7 +358,7 @@
     <div>
       <div class="brand-tag">Odisha Jagannath Panji • Eastern Chakra Jyotish</div>
       <h1 id="uiTitle">Eastern Odia Kundali, Gochar & Vimshottari Dasha</h1>
-      <div class="subtitle" id="uiSubtitle">12-Chamber Eastern Chakra • Graha Sphuta • Vedha-Checked 12-Month Transits</div>
+      <div class="subtitle" id="uiSubtitle">12-Chamber Eastern Chakra • Keplerian Graha Sphuta • Vedha-Checked 12-Month Transits</div>
     </div>
     <div class="lang-toggle">
       <button type="button" class="lang-btn active" id="btnEn">English</button>
@@ -637,7 +635,7 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("uiSubtitle").textContent =
       lang === "or"
         ? "୧୨-ଭାବ ଓଡ଼ିଆ ଚକ୍ର • ଗ୍ରହ ସ୍ଫୁଟ • ବେଧ ବିଚାର • ୧୨ ମାସର ଗୋଚର ଫଳାଫଳ"
-        : "12-Chamber Eastern Chakra • Graha Sphuta • Vedha-Checked 12-Month Transits";
+        : "12-Chamber Eastern Chakra • Keplerian Graha Sphuta • Vedha-Checked 12-Month Transits";
     document.getElementById("calcBtn").textContent =
       lang === "or" ? "ଜାତକ ଚକ୍ର ଓ ୧୨ ମାସର ଫଳାଫଳ ଦେଖନ୍ତୁ" : "Generate Eastern Odia Kundali & 12-Month Report";
     if (lastPayload) renderAll(lastPayload);
@@ -661,104 +659,141 @@ document.addEventListener("DOMContentLoaded", function () {
     return ((deg % 360) + 360) % 360;
   }
 
+  // Exact IAU / Chitrapaksha Lahiri Ayanamsa (23°51'25.53" at J2000.0)
   function getAyanamsa(jd, system) {
     const T = (jd - 2451545.0) / 36525.0;
-    const lahiri = 23.850644 + 1.396971 * T;
+    const lahiri = 23.857092 + 1.39697128 * T + 0.0003088 * T * T;
     return system === "jagannath" ? lahiri - 2.25 : lahiri;
+  }
+
+  // Solve Kepler's Equation: E - e*sin(E) = M (radians)
+  function solveKepler(Mrad, e) {
+    let E = Mrad + e * Math.sin(Mrad) * (1 + e * Math.cos(Mrad));
+    for (let i = 0; i < 6; i++) {
+      const dE = (E - e * Math.sin(E) - Mrad) / (1 - e * Math.cos(E));
+      E -= dE;
+    }
+    return E;
+  }
+
+  // Full 3D Keplerian Heliocentric Ecliptic Coordinates (J2000 -> Ephemeris Date)
+  function getHelioRect(elem, d, T, rad) {
+    const a = elem.a;
+    const e = elem.e + elem.de * T;
+    const I = (elem.i + elem.di * T) * rad;
+    const O = norm360(elem.O + elem.dO * T) * rad;
+    const w = norm360(elem.w + elem.dw * T) * rad;
+    const M = norm360(elem.M0 + elem.n * d) * rad;
+
+    const E = solveKepler(M, e);
+    const xv = a * (Math.cos(E) - e);
+    const yv = a * Math.sqrt(1 - e * e) * Math.sin(E);
+
+    const v = Math.atan2(yv, xv);
+    const r = Math.hypot(xv, yv);
+
+    const xh = r * (Math.cos(O) * Math.cos(v + w) - Math.sin(O) * Math.sin(v + w) * Math.cos(I));
+    const yh = r * (Math.sin(O) * Math.cos(v + w) + Math.cos(O) * Math.sin(v + w) * Math.cos(I));
+    const zh = r * (Math.sin(v + w) * Math.sin(I));
+
+    return { x: xh, y: yh, z: zh, r: r, lon: norm360(Math.atan2(yh, xh) / rad) };
   }
 
   function computeSiderealPlanets(jd, system) {
     const d = jd - 2451545.0;
     const T = d / 36525.0;
-    const ayan = getAyanamsa(jd, system);
     const rad = Math.PI / 180;
+    const ayan = getAyanamsa(jd, system);
 
-    const Ms = norm360(357.5291092 + 0.98560028 * d);
-    const Ls = norm360(280.46646 + 0.98564736 * d);
-    const sunTrop = norm360(Ls + (1.914602 - 0.004817 * T) * Math.sin(Ms * rad) + 0.019993 * Math.sin(2 * Ms * rad));
+    // Nutation in longitude (arcsec -> deg)
+    const omegaMoon = norm360(125.04452 - 1934.136261 * T);
+    const nutLon = (-17.20 * Math.sin(omegaMoon * rad)) / 3600.0;
 
-    const Lm = norm360(218.3164477 + 13.17639648 * d);
-    const Mm = norm360(134.9633964 + 13.06499295 * d);
-    const D = norm360(297.8501921 + 12.19074912 * d);
-    const F = norm360(93.2720950 + 13.22935024 * d);
-    const moonTrop = norm360(
-      Lm +
+    // 1. Earth & Sun (High-precision Meeus Ch. 25)
+    const Ms = norm360(357.5291092 + 35999.0502909 * T - 0.0001536 * T * T);
+    const Ls = norm360(280.46646 + 36000.76983 * T + 0.0003032 * T * T);
+    const Csun = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(Ms * rad) +
+                 (0.019993 - 0.000101 * T) * Math.sin(2 * Ms * rad) +
+                 0.000289 * Math.sin(3 * Ms * rad);
+    const sunTrueLon = norm360(Ls + Csun + nutLon);
+    const eEarth = 0.016708634 - 0.000042037 * T;
+    const vSun = (Ms + Csun) * rad;
+    const rEarth = (1.000001018 * (1 - eEarth * eEarth)) / (1 + eEarth * Math.cos(vSun));
+    const earthLon = norm360(sunTrueLon + 180) * rad;
+    const xe = rEarth * Math.cos(earthLon);
+    const ye = rEarth * Math.sin(earthLon);
+
+    // 2. Moon (Meeus Ch. 47 main periodic terms)
+    const Lp = norm360(218.3164477 + 481267.88123421 * T - 0.0015786 * T * T);
+    const D = norm360(297.8501921 + 445267.1114034 * T - 0.0018819 * T * T);
+    const Mm = norm360(134.9633964 + 477198.8675055 * T + 0.0087414 * T * T);
+    const F = norm360(93.2720950 + 483202.0175233 * T - 0.0036539 * T * T);
+    const moonLon = norm360(
+      Lp +
       6.288774 * Math.sin(Mm * rad) +
       1.274027 * Math.sin((2 * D - Mm) * rad) +
       0.658314 * Math.sin(2 * D * rad) +
       0.213618 * Math.sin(2 * Mm * rad) -
       0.185116 * Math.sin(Ms * rad) -
-      0.114332 * Math.sin(2 * F * rad)
+      0.114332 * Math.sin(2 * F * rad) +
+      0.058793 * Math.sin((2 * D - 2 * Mm) * rad) +
+      0.057066 * Math.sin((2 * D - Ms - Mm) * rad) +
+      0.053322 * Math.sin((2 * D + Mm) * rad) +
+      0.045758 * Math.sin((2 * D - Ms) * rad) -
+      0.040923 * Math.sin((Ms - Mm) * rad) -
+      0.034720 * Math.sin(D * rad) -
+      0.030383 * Math.sin((Ms + Mm) * rad) +
+      nutLon
     );
 
-    const rEarth = 1.00014 * (1 - 0.01671 * Math.cos(Ms * rad));
+    // 3. Keplerian J2000 Elements (Standish / Meeus) for Mercury, Venus, Mars, Jupiter, Saturn
+    const ELEMENTS = {
+      Mercury: { a: 0.38709893, e: 0.20563069, de: 0.00002527, i: 7.00487, di: -0.005947, O: 48.33167, dO: -0.12534, w: 29.12478, dw: 0.28534, M0: 174.79439, n: 4.0923344368 },
+      Venus:   { a: 0.72333199, e: 0.00677323, de: -0.00004938, i: 3.39471, di: -0.000788, O: 76.68069, dO: -0.27769, w: 54.85229, dw: 0.28562, M0: 50.44675, n: 1.6021302244 },
+      Mars:    { a: 1.52366231, e: 0.09341233, de: 0.00011902, i: 1.85061, di: -0.002547, O: 49.57854, dO: -0.29257, w: 286.46230, dw: 0.73361, M0: 19.41248, n: 0.5240207766 },
+      Jupiter: { a: 5.20336301, e: 0.04839266, de: -0.00012880, i: 1.30530, di: -0.001837, O: 100.55615, dO: 0.20466, w: 274.19770, dw: 0.12961, M0: 19.65053, n: 0.0830853001 },
+      Saturn:  { a: 9.53707032, e: 0.05415060, de: -0.00036762, i: 2.48446, di: 0.001936, O: 113.71504, dO: -0.28867, w: 338.71690, dw: 0.54883, M0: 317.51238, n: 0.0334442282 }
+    };
 
-    const Mma = norm360(19.3730 + 0.52402068 * d);
-    const Lma = norm360(355.4330 + 0.52403295 * d);
-    const marsHelio = norm360(Lma + 10.6912 * Math.sin(Mma * rad) + 0.6228 * Math.sin(2 * Mma * rad));
-    const rMars = 1.52368 * (1 - 0.0934 * Math.cos(Mma * rad));
-    const marsTrop = norm360(
-      Math.atan2(
-        rMars * Math.sin(marsHelio * rad) - rEarth * Math.sin(sunTrop * rad),
-        rMars * Math.cos(marsHelio * rad) - rEarth * Math.cos(sunTrop * rad)
-      ) / rad
-    );
+    const helio = {};
+    Object.keys(ELEMENTS).forEach(function (g) {
+      helio[g] = getHelioRect(ELEMENTS[g], d, T, rad);
+    });
 
-    const Mme = norm360(174.7948 + 4.09233445 * d);
-    const Lme = norm360(252.2509 + 4.09233880 * d);
-    const mercHelio = norm360(Lme + 23.4400 * Math.sin(Mme * rad) + 2.9818 * Math.sin(2 * Mme * rad));
-    const rMerc = 0.38710 * (1 - 0.2056 * Math.cos(Mme * rad));
-    const mercTrop = norm360(
-      Math.atan2(
-        rMerc * Math.sin(mercHelio * rad) - rEarth * Math.sin(sunTrop * rad),
-        rMerc * Math.cos(mercHelio * rad) - rEarth * Math.cos(sunTrop * rad)
-      ) / rad
-    );
+    // Great Inequality perturbations for Jupiter & Saturn (Meeus Ch. 31)
+    const Mj = norm360(19.65053 + 0.0830853001 * d) * rad;
+    const Ms2 = norm360(317.51238 + 0.0334442282 * d) * rad;
+    const jupCorr = (-0.332 * Math.sin(2 * Mj - 5 * Ms2 - 67.6 * rad) - 0.056 * Math.sin(2 * Mj - 2 * Ms2 + 21 * rad) + 0.042 * Math.sin(3 * Mj - 5 * Ms2 + 21 * rad)) * rad;
+    const satCorr = (0.812 * Math.sin(2 * Mj - 5 * Ms2 - 67.6 * rad) - 0.229 * Math.cos(2 * Mj - 4 * Ms2 - 2 * rad) + 0.119 * Math.sin(Mj - 2 * Ms2 - 3 * rad)) * rad;
 
-    const Mj = norm360(20.0202 + 0.08308529 * d);
-    const Lj = norm360(34.3515 + 0.08309121 * d);
-    const jupHelio = norm360(Lj + 5.5549 * Math.sin(Mj * rad) + 0.1683 * Math.sin(2 * Mj * rad));
-    const rJup = 5.20260 * (1 - 0.04849 * Math.cos(Mj * rad));
-    const jupTrop = norm360(
-      Math.atan2(
-        rJup * Math.sin(jupHelio * rad) - rEarth * Math.sin(sunTrop * rad),
-        rJup * Math.cos(jupHelio * rad) - rEarth * Math.cos(sunTrop * rad)
-      ) / rad
-    );
+    function rotateZ(obj, ang) {
+      const nx = obj.x * Math.cos(ang) - obj.y * Math.sin(ang);
+      const ny = obj.x * Math.sin(ang) + obj.y * Math.cos(ang);
+      obj.x = nx;
+      obj.y = ny;
+    }
+    rotateZ(helio.Jupiter, jupCorr);
+    rotateZ(helio.Saturn, satCorr);
 
-    const Mv = norm360(50.4161 + 1.60213034 * d);
-    const Lv = norm360(181.9798 + 1.60213047 * d);
-    const venHelio = norm360(Lv + 0.7758 * Math.sin(Mv * rad));
-    const rVen = 0.72333 * (1 - 0.00677 * Math.cos(Mv * rad));
-    const venTrop = norm360(
-      Math.atan2(
-        rVen * Math.sin(venHelio * rad) - rEarth * Math.sin(sunTrop * rad),
-        rVen * Math.cos(venHelio * rad) - rEarth * Math.cos(sunTrop * rad)
-      ) / rad
-    );
+    function geoLon(h) {
+      // Precession from J2000 to Epoch of Date: +50.29"/yr = 1.39697 deg/century
+      const prec = 1.39697128 * T;
+      const lon2000 = Math.atan2(h.y - ye, h.x - xe) / rad;
+      return norm360(lon2000 + prec + nutLon);
+    }
 
-    const Msa = norm360(317.0207 + 0.03344414 * d);
-    const Lsa = norm360(50.0774 + 0.03345965 * d);
-    const satHelio = norm360(Lsa + 6.4062 * Math.sin(Msa * rad) + 0.2199 * Math.sin(2 * Msa * rad));
-    const rSat = 9.55491 * (1 - 0.05551 * Math.cos(Msa * rad));
-    const satTrop = norm360(
-      Math.atan2(
-        rSat * Math.sin(satHelio * rad) - rEarth * Math.sin(sunTrop * rad),
-        rSat * Math.cos(satHelio * rad) - rEarth * Math.cos(sunTrop * rad)
-      ) / rad
-    );
-
-    const rahuTrop = norm360(125.04452 - 0.0529537648 * d);
+    // 4. Mean Rahu & Ketu
+    const rahuTrop = norm360(125.04452 - 1934.136261 * T + 0.0020708 * T * T);
     const ketuTrop = norm360(rahuTrop + 180);
 
     return {
-      Sun: norm360(sunTrop - ayan),
-      Moon: norm360(moonTrop - ayan),
-      Mars: norm360(marsTrop - ayan),
-      Mercury: norm360(mercTrop - ayan),
-      Jupiter: norm360(jupTrop - ayan),
-      Venus: norm360(venTrop - ayan),
-      Saturn: norm360(satTrop - ayan),
+      Sun: norm360(sunTrueLon - ayan),
+      Moon: norm360(moonLon - ayan),
+      Mars: norm360(geoLon(helio.Mars) - ayan),
+      Mercury: norm360(geoLon(helio.Mercury) - ayan),
+      Jupiter: norm360(geoLon(helio.Jupiter) - ayan),
+      Venus: norm360(geoLon(helio.Venus) - ayan),
+      Saturn: norm360(geoLon(helio.Saturn) - ayan),
       Rahu: norm360(rahuTrop - ayan),
       Ketu: norm360(ketuTrop - ayan)
     };
@@ -1305,7 +1340,6 @@ document.addEventListener("DOMContentLoaded", function () {
     window.print();
   });
 
-  // Auto-run once on page load so you immediately see the working chart & report
   runAstrologyEngine();
 });
 </script>

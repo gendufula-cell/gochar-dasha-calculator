@@ -213,7 +213,7 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
     }
     .sec-note {
       font-family: system-ui, -apple-system, sans-serif;
@@ -330,6 +330,80 @@
       background: var(--teal-bg);
       color: var(--teal);
     }
+
+    /* Slow Transit Switch & Cards */
+    .transit-switch-bar {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 4px;
+    }
+    .ts-btn {
+      font-family: system-ui, -apple-system, sans-serif;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ts-btn.active {
+      background: var(--teal);
+      color: #fff;
+    }
+    .slow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+    .slow-card {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      border-top: 4px solid var(--gold);
+      border-radius: 9px;
+      padding: 15px 16px;
+    }
+    .slow-card.next-mode {
+      border-top-color: var(--teal);
+      background: #fcfaf4;
+    }
+    .slow-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .slow-planet {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .slow-house-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--teal-bg);
+      color: var(--teal);
+    }
+    .slow-dates {
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .slow-desc {
+      font-size: 0.85rem;
+      color: #2b2623;
+      line-height: 1.55;
+    }
+
     /* Collapsible Guide */
     .guide-details {
       font-family: system-ui, -apple-system, sans-serif;
@@ -356,7 +430,8 @@
       color: #3a3530;
       line-height: 1.55;
     }
-    /* Visitor-Friendly Monthly Cards */
+
+    /* Monthly Cards */
     .months-list {
       display: flex;
       flex-direction: column;
@@ -388,10 +463,7 @@
     .badge.mixed { background: var(--gold-bg); color: var(--gold); }
     .badge.caution { background: var(--rust-bg); color: var(--rust); }
 
-    /* Favorability Meter Bar */
-    .meter-wrap {
-      margin-bottom: 12px;
-    }
+    .meter-wrap { margin-bottom: 12px; }
     .meter-bar-bg {
       width: 100%;
       height: 8px;
@@ -409,7 +481,6 @@
     .meter-bar-fill.mixed { background: var(--gold); }
     .meter-bar-fill.caution { background: var(--rust); }
 
-    /* 1-Line Why Summary Pill */
     .why-pill {
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -417,7 +488,7 @@
       padding: 8px 12px;
       font-size: 0.86rem;
       color: var(--text);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .why-pill strong { color: var(--teal); }
 
@@ -425,9 +496,40 @@
       font-size: 0.81rem;
       font-weight: 700;
       color: var(--gold);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
-    /* Scannable 4-Domain Bullets */
+
+    /* All 9 Grahas 1-Line Focus House Grid */
+    .graha-9-box {
+      background: #faf7f0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 13px;
+      margin-bottom: 13px;
+    }
+    .graha-9-title {
+      font-size: 0.77rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .graha-9-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 7px;
+    }
+    .g9-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.81rem;
+      line-height: 1.4;
+    }
+    .g9-item strong { color: var(--teal); }
+
     .domain-bullets {
       list-style: none;
       display: grid;
@@ -480,29 +582,6 @@
       font-size: 0.85rem;
       color: #2c2419;
     }
-    .transit-details {
-      margin-top: 10px;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-    .transit-details summary {
-      cursor: pointer;
-      font-weight: 600;
-      color: var(--muted);
-    }
-    .transit-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
-    .t-chip {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      padding: 2px 8px;
-      border-radius: 4px;
-      color: var(--text);
-    }
     .overall-report {
       font-family: system-ui, -apple-system, sans-serif;
       background: #fff;
@@ -540,7 +619,7 @@
     @media print {
       body { background: #fff; padding: 0; }
       .card { border: 1px solid #ccc; box-shadow: none; }
-      .lang-toggle, .primary-btn, .actions { display: none !important; }
+      .lang-toggle, .primary-btn, .actions, .transit-switch-bar { display: none !important; }
     }
   </style>
 </head>
@@ -551,7 +630,7 @@
     <div>
       <div class="brand-tag">Odisha Jagannath Panji • Eastern Chakra Jyotish</div>
       <h1 id="uiTitle">Eastern Odia Kundali, Gochar & Vimshottari Dasha</h1>
-      <div class="subtitle" id="uiSubtitle">12-Chamber Eastern Chakra • Janma Dasha Balance • 0–100% Planetary Support Forecast</div>
+      <div class="subtitle" id="uiSubtitle">12-Chamber Eastern Chakra • Slow-Planet Transition Switch • 0–100% Monthly Forecast</div>
     </div>
     <div class="lang-toggle">
       <button type="button" class="lang-btn active" id="btnEn">English</button>
@@ -627,7 +706,7 @@
     <div id="errorBox" class="error-box"></div>
   </div>
 
-  <div id="loader" class="loader">Calculating Graha Sphuta, Janma Dasha Balance, Eastern Kundali & 12-Month Predictions...</div>
+  <div id="loader" class="loader">Calculating Graha Sphuta, Janma Dasha Balance, Slow-Planet Transitions & 12-Month Predictions...</div>
 
   <div id="result" class="card">
     <div class="dasha-banner">
@@ -684,7 +763,7 @@
         <div id="odiaNatalSvgWrap"></div>
       </div>
       <div class="chakra-box">
-        <div class="chakra-heading" id="transitChartTitle">Gochar Chakra (Starting Month Transits)</div>
+        <div class="chakra-heading" id="transitChartTitle">Gochar Chakra (Selected Transit Window)</div>
         <div class="chakra-sub" id="transitChartSub">Rashi-Fixed Eastern Odia Layout • Houses from Janma Rashi</div>
         <div id="odiaTransitSvgWrap"></div>
       </div>
@@ -713,14 +792,23 @@
     </div>
 
     <div class="sec-title">
-      <span id="secOverall">4. Overall 12-Month Integrated Dasha & Gochar Summary</span>
+      <span id="secSlow">4. Long-Term Slow-Transit Report (Saturn, Jupiter, Rahu & Ketu)</span>
+      <div class="transit-switch-bar" role="group" aria-label="Transit Mode Switch">
+        <button type="button" class="ts-btn active" id="btnCurrentTransit">Current Transit</button>
+        <button type="button" class="ts-btn" id="btnNextTransit">Next Transition</button>
+      </div>
+    </div>
+    <div class="slow-grid" id="slowTransitContainer"></div>
+
+    <div class="sec-title">
+      <span id="secOverall">5. Overall 12-Month Integrated Dasha & Gochar Summary</span>
       <span class="sec-note">Holistic Life Synthesis</span>
     </div>
     <div id="overallReportBody" class="overall-report"></div>
 
     <div class="sec-title">
-      <span id="secTimeline">5. 12-Month Forecast (0–100% Planetary Support Meter)</span>
-      <span class="sec-note">Career • Money • Love & Home • Health & Study • Remedies</span>
+      <span id="secTimeline">6. 12-Month Forecast (All 9 Grahas Focus House + 0–100% Support Meter)</span>
+      <span class="sec-note">9-Graha 1-Line • Career • Money • Love & Home • Health & Study • Remedies</span>
     </div>
 
     <details class="guide-details">
@@ -750,6 +838,7 @@ window.onerror = function (msg, url, line) {
 
 document.addEventListener("DOMContentLoaded", function () {
   let currentLang = "en";
+  let transitMode = "current"; // "current" or "next"
   let lastPayload = null;
 
   const now = new Date();
@@ -837,6 +926,37 @@ document.addEventListener("DOMContentLoaded", function () {
     Ketu: { good: [3, 6, 10, 11], vedha: { 3: 12, 6: 9, 10: 4, 11: 5 } }
   };
 
+  // Focus House 1-Line Meanings (H1 to H12 from Moon Sign)
+  const HOUSE_FOCUS_EN = {
+    1: "Self, vitality & personal direction",
+    2: "Savings, family speech & wealth",
+    3: "Courage, communication & short travel",
+    4: "Home, mother, comfort & property",
+    5: "Creativity, children, romance & study",
+    6: "Work routine, competition & health recovery",
+    7: "Marriage, business partnerships & contracts",
+    8: "Deep transformation, research & joint assets",
+    9: "Fortune, higher wisdom, mentors & long travel",
+    10: "Career authority, office status & public action",
+    11: "Income gains, network & fulfilled goals",
+    12: "Expenses, foreign links, rest & spiritual retreat"
+  };
+
+  const HOUSE_FOCUS_OR = {
+    1: "ଆତ୍ମବିଶ୍ୱାସ, ସ୍ୱାସ୍ଥ୍ୟ ଓ ବ୍ୟକ୍ତିଗତ ଦିଗ",
+    2: "ସଞ୍ଚୟ, ପରିବାର ଓ ଆର୍ଥିକ ସ୍ଥିରତା",
+    3: "ସାହସ, ଯୋଗାଯୋଗ ଓ ସ୍ୱଳ୍ପ ଯାତ୍ରା",
+    4: "ଗୃହ ସୁଖ, ମାତା ଓ ସମ୍ପତ୍ତି",
+    5: "ଶିକ୍ଷା, ସନ୍ତାନ, ପ୍ରେମ ଓ ସୃଜନଶୀଳତା",
+    6: "କର୍ମକ୍ଷେତ୍ର, ପ୍ରତିଯୋଗିତା ଓ ରୋଗମୁକ୍ତି",
+    7: "ଦାମ୍ପତ୍ୟ, ବ୍ୟବସାୟିକ ସହଭାଗିତା ଓ ଚୁକ୍ତି",
+    8: "ଗଭୀର ପରିବର୍ତ୍ତନ, ଗବେଷଣା ଓ ସତର୍କତା",
+    9: "ଭାଗ୍ୟ, ଗୁରୁକୃପା ଓ ଦୂର ଯାତ୍ରା",
+    10: "ଚାକିରି, ପଦମର୍ଯ୍ୟାଦା ଓ କର୍ମ ସଫଳତା",
+    11: "ଆୟ ବୃଦ୍ଧି, ବନ୍ଧୁ ଲାଭ ଓ ଇଚ୍ଛାପୂରଣ",
+    12: "ବ୍ୟୟ ନିୟନ୍ତ୍ରଣ, ବିଦେଶ ଯୋଗ ଓ ଆଧ୍ୟାତ୍ମିକତା"
+  };
+
   function setLang(lang) {
     currentLang = lang;
     document.getElementById("globalErr").style.display = "none";
@@ -846,10 +966,14 @@ document.addEventListener("DOMContentLoaded", function () {
       lang === "or" ? "ଓଡ଼ିଆ ଜାତକ ଚକ୍ର, ଗୋଚର ଓ ବିଂଶୋତ୍ତରୀ ଦଶା" : "Eastern Odia Kundali, Gochar & Vimshottari Dasha";
     document.getElementById("uiSubtitle").textContent =
       lang === "or"
-        ? "୧୨-ଭାବ ଓଡ଼ିଆ ଚକ୍ର • ଜନ୍ମ ଦଶା ଭୋଗ୍ୟ • ୦–୧୦୦% ଗ୍ରହ ସହାୟତା ସୂଚକାଙ୍କ"
-        : "12-Chamber Eastern Chakra • Janma Dasha Balance • 0–100% Planetary Support Forecast";
+        ? "୧୨-ଭାବ ଓଡ଼ିଆ ଚକ୍ର • ବର୍ତ୍ତମାନ ଓ ଆଗାମୀ ଗୋଚର ସ୍ୱିଚ୍ • ୦–୧୦୦% ମାସିକ ଫଳାଫଳ"
+        : "12-Chamber Eastern Chakra • Slow-Planet Transition Switch • 0–100% Monthly Forecast";
     document.getElementById("calcBtn").textContent =
       lang === "or" ? "ଜାତକ ଚକ୍ର ଓ ୧୨ ମାସର ବିସ୍ତୃତ ଫଳାଫଳ ଦେଖନ୍ତୁ" : "Generate Eastern Odia Kundali & 12-Month Report";
+    document.getElementById("btnCurrentTransit").textContent =
+      lang === "or" ? "ବର୍ତ୍ତମାନ ଗୋଚର (Current)" : "Current Transit";
+    document.getElementById("btnNextTransit").textContent =
+      lang === "or" ? "ଆଗାମୀ ପରିବର୍ତ୍ତନ (Next)" : "Next Transition";
     document.getElementById("scoreGuideSummary").textContent =
       lang === "or" ? "ମାସିକ ସ୍କୋର କିପରି ବୁଝିବେ ▾" : "How to read your monthly score ▾";
     document.getElementById("scoreGuideText").textContent =
@@ -864,8 +988,21 @@ document.addEventListener("DOMContentLoaded", function () {
     if (lastPayload) renderAll(lastPayload);
   }
 
+  function setTransitMode(mode) {
+    transitMode = mode;
+    document.getElementById("btnCurrentTransit").classList.toggle("active", mode === "current");
+    document.getElementById("btnNextTransit").classList.toggle("active", mode === "next");
+    if (lastPayload) {
+      renderSlowTransits(lastPayload);
+      renderTransitChakra(lastPayload);
+    }
+  }
+
   document.getElementById("btnEn").addEventListener("click", function () { setLang("en"); });
   document.getElementById("btnOr").addEventListener("click", function () { setLang("or"); });
+  document.getElementById("btnCurrentTransit").addEventListener("click", function () { setTransitMode("current"); });
+  document.getElementById("btnNextTransit").addEventListener("click", function () { setTransitMode("next"); });
+
   document.getElementById("citySelect").addEventListener("change", function () {
     const val = this.value.split(",");
     document.getElementById("coords").value = val[0] + ", " + val[1] + ", " + val[2];
@@ -1137,6 +1274,70 @@ document.addEventListener("DOMContentLoaded", function () {
     return { md: startLord, ad: startLord, pd: startLord, mdEnd: "-", adEnd: "-", pdEnd: "-" };
   }
 
+  // Exact Rashi Ingress Window Scanner for Slow Grahas (Saturn ~2.5 yrs, Jupiter ~13 mos, Rahu/Ketu ~18 mos)
+  function findSlowTransitWindow(refDateUTC, graha, system, moonRashiIdx) {
+    const stepDays = 5;
+    const maxSteps = 260; // ~3.5 years
+    const refJD = toJulianDay(refDateUTC.getUTCFullYear(), refDateUTC.getUTCMonth() + 1, refDateUTC.getUTCDate(), 12);
+    const refPlanets = computeSiderealPlanets(refJD, system);
+    const curRashi = Math.floor(refPlanets[graha] / 30);
+
+    // Scan backward to entry
+    let entryDate = new Date(refDateUTC.getTime());
+    for (let b = 1; b <= maxSteps; b++) {
+      const d = new Date(refDateUTC.getTime() - b * stepDays * 86400000);
+      const jd = toJulianDay(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), 12);
+      const r = Math.floor(computeSiderealPlanets(jd, system)[graha] / 30);
+      if (r !== curRashi) {
+        entryDate = new Date(d.getTime() + stepDays * 86400000);
+        break;
+      }
+    }
+
+    // Scan forward to exit & next Rashi
+    let exitDate = new Date(refDateUTC.getTime());
+    let nextRashi = (curRashi + 1) % 12;
+    for (let f = 1; f <= maxSteps; f++) {
+      const d = new Date(refDateUTC.getTime() + f * stepDays * 86400000);
+      const jd = toJulianDay(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), 12);
+      const r = Math.floor(computeSiderealPlanets(jd, system)[graha] / 30);
+      if (r !== curRashi) {
+        exitDate = d;
+        nextRashi = r;
+        break;
+      }
+    }
+
+    // Scan forward from exitDate to find end of next Rashi stay
+    let nextExitDate = new Date(exitDate.getTime());
+    for (let n = 1; n <= maxSteps; n++) {
+      const d = new Date(exitDate.getTime() + n * stepDays * 86400000);
+      const jd = toJulianDay(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), 12);
+      const r = Math.floor(computeSiderealPlanets(jd, system)[graha] / 30);
+      if (r !== nextRashi) {
+        nextExitDate = d;
+        break;
+      }
+    }
+
+    const nextMidDate = new Date((exitDate.getTime() + nextExitDate.getTime()) / 2);
+    const nextMidJD = toJulianDay(nextMidDate.getUTCFullYear(), nextMidDate.getUTCMonth() + 1, nextMidDate.getUTCDate(), 12);
+    const nextPlanetsSnapshot = computeSiderealPlanets(nextMidJD, system);
+
+    return {
+      graha: graha,
+      curRashi: curRashi,
+      curHouse: ((curRashi - moonRashiIdx + 12) % 12) + 1,
+      curStart: entryDate.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" }),
+      curEnd: exitDate.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" }),
+      nextRashi: nextRashi,
+      nextHouse: ((nextRashi - moonRashiIdx + 12) % 12) + 1,
+      nextStart: exitDate.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" }),
+      nextEnd: nextExitDate.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" }),
+      nextPlanetsSnapshot: nextPlanetsSnapshot
+    };
+  }
+
   function evaluateGocharMonth(moonRashiIdx, transitPlanets) {
     const occupiedHouses = {};
     Object.entries(transitPlanets).forEach(function (entry) {
@@ -1183,9 +1384,7 @@ document.addEventListener("DOMContentLoaded", function () {
       details[graha] = { house: info.house, rashiIdx: info.rashiIdx, favorable: isFavorable, vedha: hasVedha };
     });
 
-    // Convert raw score (-6.5 .. +13.0) into intuitive 0% .. 100% Planetary Support Index
     const pct = Math.min(100, Math.max(15, Math.round(((score + 6.5) / 19.5) * 85 + 15)));
-
     return { score: score, pct: pct, details: details };
   }
 
@@ -1272,6 +1471,97 @@ document.addEventListener("DOMContentLoaded", function () {
     );
   }
 
+  function renderTransitChakra(p) {
+    const lang = currentLang;
+    const m0 = p.months[0];
+    const nakRashiCode = (p.nakIdx + 1) + "/" + (p.moonRashiIdx + 1);
+    const isNext = transitMode === "next";
+    const jupSlow = p.slowTransits.Jupiter;
+
+    document.getElementById("transitChartTitle").textContent = isNext
+      ? (lang === "or" ? "ଆଗାମୀ ଗୋଚର ଚକ୍ର (Next Transition)" : "Gochar Chakra (Next Slow-Transit Phase)")
+      : (lang === "or" ? "ବର୍ତ୍ତମାନ ଗୋଚର ଚକ୍ର (Current Transit)" : "Gochar Chakra (Current Starting Month)");
+
+    document.getElementById("odiaTransitSvgWrap").innerHTML = buildOdiaBhavaSvg({
+      planets: isNext ? jupSlow.nextPlanetsSnapshot : m0.tPlanets,
+      retroFlags: {},
+      lagnaIdx: p.lagnaRashiIdx,
+      moonIdx: p.moonRashiIdx,
+      anchorIdx: p.moonRashiIdx,
+      centerTitle: isNext ? ("Next: " + jupSlow.nextStart) : m0.label,
+      centerSub1: lang === "or" ? "ଜନ୍ମ ରାଶି: " + RASHIS[p.moonRashiIdx].or : "Rashi: " + RASHIS[p.moonRashiIdx].shortEn,
+      nakRashiCode: nakRashiCode,
+      centerSub2: isNext ? ("Guru -> " + RASHIS[jupSlow.nextRashi].shortEn) : (m0.dasha.md + "-" + m0.dasha.ad),
+      isTransit: true
+    });
+  }
+
+  function buildSlowStory(graha, house, rashiIdx, isNext) {
+    const lang = currentLang;
+    const rName = lang === "or" ? RASHIS[rashiIdx].or : RASHIS[rashiIdx].en;
+    const focusText = lang === "or" ? HOUSE_FOCUS_OR[house] : HOUSE_FOCUS_EN[house];
+
+    if (lang === "or") {
+      const phaseTag = isNext ? "ଆଗାମୀ ପର୍ଯ୍ୟାୟରେ" : "ବର୍ତ୍ତମାନ";
+      if (graha === "Saturn") {
+        return phaseTag + " ଶନି " + rName + " ରାଶିରେ (ଚନ୍ଦ୍ରରୁ " + house + "ମ ଭାବ) ରହିବେ। ମୁଖ୍ୟ ଧ୍ୟାନ କ୍ଷେତ୍ର: " + focusText + "। ଏହି ୨.୫ ବର୍ଷର ଅବଧି କଠିନ ପରିଶ୍ରମ, ଶୃଙ୍ଖଳା ଏବଂ ଦୀର୍ଘକାଳୀନ ଦାୟିତ୍ୱ ନିର୍ବାହ ପାଇଁ ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ।";
+      }
+      if (graha === "Jupiter") {
+        return phaseTag + " ବୃହସ୍ପତି " + rName + " ରାଶିରେ (ଚନ୍ଦ୍ରରୁ " + house + "ମ ଭାବ) ପ୍ରାୟ ୧୩ ମାସ ପର୍ଯ୍ୟନ୍ତ ରହିବେ। ମୁଖ୍ୟ ଧ୍ୟାନ କ୍ଷେତ୍ର: " + focusText + "। ଜ୍ଞାନ, ଆର୍ଥିକ ଯୋଜନା ଓ ପରିବାରରେ ଶୁଭ ବିସ୍ତାର ଆଣିବେ।";
+      }
+      if (graha === "Rahu") {
+        return phaseTag + " ରାହୁ " + rName + " ରାଶିରେ (ଚନ୍ଦ୍ରରୁ " + house + "ମ ଭାବ) ୧୮ ମାସ ପର୍ଯ୍ୟନ୍ତ ରହିବେ। ମୁଖ୍ୟ ଧ୍ୟାନ କ୍ଷେତ୍ର: " + focusText + "। ନୂତନ ଉଚ୍ଚାକାଂକ୍ଷା ଓ ଅପ୍ରତ୍ୟାଶିତ ସୁଯୋଗ ସୃଷ୍ଟି କରିବେ।";
+      }
+      return phaseTag + " କେତୁ " + rName + " ରାଶିରେ (ଚନ୍ଦ୍ରରୁ " + house + "ମ ଭାବ) ୧୮ ମାସ ପର୍ଯ୍ୟନ୍ତ ରହିବେ। ମୁଖ୍ୟ ଧ୍ୟାନ କ୍ଷେତ୍ର: " + focusText + "। ଆଧ୍ୟାତ୍ମିକ ଅନ୍ତର୍ଦୃଷ୍ଟି ଓ ଅନାବଶ୍ୟକ ମୋହରୁ ମୁକ୍ତି ଦେବେ।";
+    }
+
+    const prefix = isNext ? "In the upcoming transition, " : "Currently, ";
+    if (graha === "Saturn") {
+      return prefix + "Saturn transits " + rName + " (H" + house + " from Janma Rashi) across its ~2.5-year cycle. Focus House theme: " + focusText + ". Expect steady karmic restructuring, mature accountability, and lasting rewards from disciplined effort.";
+    }
+    if (graha === "Jupiter") {
+      return prefix + "Jupiter transits " + rName + " (H" + house + " from Janma Rashi) across its ~13-month stay. Focus House theme: " + focusText + ". Brings wisdom, ethical growth, financial opportunities, and protective guidance in this life area.";
+    }
+    if (graha === "Rahu") {
+      return prefix + "Rahu transits " + rName + " (H" + house + " from Janma Rashi) across an 18-month nodal cycle. Focus House theme: " + focusText + ". Amplifies worldly ambition, unconventional breakthroughs, and rapid external expansion.";
+    }
+    return prefix + "Ketu transits " + rName + " (H" + house + " from Janma Rashi) across an 18-month nodal cycle. Focus House theme: " + focusText + ". Encourages inner mastery, detachment from superficial noise, and intuitive clarity.";
+  }
+
+  function renderSlowTransits(p) {
+    const container = document.getElementById("slowTransitContainer");
+    container.innerHTML = "";
+    const lang = currentLang;
+    const isNext = transitMode === "next";
+    const order = ["Saturn", "Jupiter", "Rahu", "Ketu"];
+    const durLabels = {
+      Saturn: lang === "or" ? "~୨.୫ ବର୍ଷ (30 Months)" : "~2.5 Years (30 Months)",
+      Jupiter: lang === "or" ? "~୧୩ ମାସ (13 Months)" : "~13 Months",
+      Rahu: lang === "or" ? "୧୮ ମାସ (18 Months)" : "18 Months",
+      Ketu: lang === "or" ? "୧୮ ମାସ (18 Months)" : "18 Months"
+    };
+
+    order.forEach(function (g) {
+      const info = p.slowTransits[g];
+      const rIdx = isNext ? info.nextRashi : info.curRashi;
+      const house = isNext ? info.nextHouse : info.curHouse;
+      const spanText = isNext
+        ? (info.nextStart + " → " + info.nextEnd + " (" + durLabels[g] + ")")
+        : (info.curStart + " → " + info.curEnd + " (" + durLabels[g] + ")");
+
+      const card = document.createElement("div");
+      card.className = "slow-card" + (isNext ? " next-mode" : "");
+      card.innerHTML =
+        '<div class="slow-head">' +
+          '<span class="slow-planet">' + GRAHAS[g][lang] + ' • ' + (lang === "or" ? RASHIS[rIdx].or : RASHIS[rIdx].shortEn) + '</span>' +
+          '<span class="slow-house-pill">Focus: H' + house + '</span>' +
+        '</div>' +
+        '<div class="slow-dates">' + (isNext ? "Next Window: " : "Active Window: ") + spanText + '</div>' +
+        '<div class="slow-desc">' + buildSlowStory(g, house, rIdx, isNext) + '</div>';
+      container.appendChild(card);
+    });
+  }
+
   function renderSphutaTable(p) {
     const lang = currentLang;
     const tbody = document.getElementById("sphutaTableBody");
@@ -1309,6 +1599,22 @@ document.addEventListener("DOMContentLoaded", function () {
         "<td>" + motionHtml + "</td>";
       tbody.appendChild(tr);
     });
+  }
+
+  function build9GrahaOneLiners(details) {
+    const lang = currentLang;
+    const order = ["Jupiter", "Saturn", "Sun", "Mars", "Mercury", "Venus", "Moon", "Rahu", "Ketu"];
+    return order.map(function (g) {
+      const info = details[g];
+      const h = info.house;
+      const focus = lang === "or" ? HOUSE_FOCUS_OR[h] : HOUSE_FOCUS_EN[h];
+      const statusTag = info.vedha
+        ? (lang === "or" ? " [ବେଧ]" : " [Vedha]")
+        : info.favorable
+          ? (lang === "or" ? " [ଶୁଭ]" : " [Strong]")
+          : "";
+      return '<div class="g9-item"><strong>' + GRAHAS[g][lang] + ' (H' + h + statusTag + '):</strong> ' + focus + '</div>';
+    }).join("");
   }
 
   function buildDetailedMonthAnalysis(p, m) {
@@ -1368,7 +1674,6 @@ document.addEventListener("DOMContentLoaded", function () {
       };
     }
 
-    // 1-Line Visitor-Friendly "Why" Summary
     let whyEn = "Major planets are in testing houses from your Moon sign (" + rashiName + ")—best used for planning, saving, and avoiding hasty decisions.";
     if (jupGood && satGood) {
       whyEn = "Jupiter and Saturn both actively support career momentum, steady authority, and financial inflows this month.";
@@ -1453,6 +1758,9 @@ document.addEventListener("DOMContentLoaded", function () {
       const focusLbl = lang === "or" ? "କେଉଁଠି ଧ୍ୟାନ ଦେବେ:" : "Where to Focus:";
       const avoidLbl = lang === "or" ? "କ’ଣ ବର୍ଜନ କରିବେ:" : "What to Avoid:";
       const remLbl = lang === "or" ? "ମାସିକ ଶାନ୍ତି ପ୍ରତିକାର:" : "Monthly Shanti Remedies:";
+      const g9Header = lang === "or"
+        ? "ସମସ୍ତ ୯ ଗ୍ରହଙ୍କ ମାସିକ ଫୋକସ୍ ଭାବ ଓ ୧-ଧାଡ଼ି ଫଳାଫଳ (All 9 Grahas Focus House)"
+        : "All 9 Grahas: Monthly Focus House & 1-Line Prediction";
 
       const lblCareer = lang === "or" ? "କର୍ମ, ଚାକିରି ଓ ବ୍ୟବସାୟ" : "Career, Office & Business";
       const lblFinance = lang === "or" ? "ଅର୍ଥ ଓ ପୁଞ୍ଜି ନିବେଶ" : "Money & Investments";
@@ -1471,6 +1779,10 @@ document.addEventListener("DOMContentLoaded", function () {
         '</div>' +
         '<div class="why-pill"><strong>' + whyLbl + '</strong> ' + analysis.why + '</div>' +
         '<div class="dasha-mini">Active Dasha: ' + m.dasha.md + ' MD -> ' + m.dasha.ad + ' AD -> ' + m.dasha.pd + ' PD (PD ends ' + m.dasha.pdEnd + ')</div>' +
+        '<div class="graha-9-box">' +
+          '<div class="graha-9-title">' + g9Header + '</div>' +
+          '<div class="graha-9-grid">' + build9GrahaOneLiners(d) + '</div>' +
+        '</div>' +
         '<ul class="domain-bullets">' +
           '<li><strong>' + lblCareer + '</strong>' + analysis.career + '</li>' +
           '<li><strong>' + lblFinance + '</strong>' + analysis.finance + '</li>' +
@@ -1481,19 +1793,7 @@ document.addEventListener("DOMContentLoaded", function () {
           '<div class="focus-box"><strong>' + focusLbl + '</strong> ' + analysis.focus + '</div>' +
           '<div class="avoid-box"><strong>' + avoidLbl + '</strong> ' + analysis.avoid + '</div>' +
         '</div>' +
-        '<div class="remedy-box"><strong>' + remLbl + '</strong> ' + analysis.remedy + '</div>' +
-        '<details class="transit-details">' +
-          '<summary>View exact Graha Gochar houses from Moon ▾</summary>' +
-          '<div class="transit-strip">' +
-            '<span class="t-chip"><strong>Guru:</strong> H' + d.Jupiter.house + (d.Jupiter.vedha ? " [Vedha]" : "") + '</span>' +
-            '<span class="t-chip"><strong>Shani:</strong> H' + d.Saturn.house + (d.Saturn.vedha ? " [Vedha]" : "") + '</span>' +
-            '<span class="t-chip"><strong>Rahu/Ketu:</strong> H' + d.Rahu.house + '/H' + d.Ketu.house + '</span>' +
-            '<span class="t-chip"><strong>Surya:</strong> H' + d.Sun.house + '</span>' +
-            '<span class="t-chip"><strong>Mangal:</strong> H' + d.Mars.house + '</span>' +
-            '<span class="t-chip"><strong>Budha:</strong> H' + d.Mercury.house + '</span>' +
-            '<span class="t-chip"><strong>Shukra:</strong> H' + d.Venus.house + '</span>' +
-          '</div>' +
-        '</details>';
+        '<div class="remedy-box"><strong>' + remLbl + '</strong> ' + analysis.remedy + '</div>';
       container.appendChild(card);
     });
   }
@@ -1518,7 +1818,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "Jataka: " + p.name + " | Lagna: " + RASHIS[p.lagnaRashiIdx].en + " (" + formatDeg(p.lagnaDeg) + ") | Janma Rashi: " + RASHIS[p.moonRashiIdx].en + " (" + nakNum + "/" + rashiNum + " — " + NAKSHATRAS[p.nakIdx].en + " Pada " + p.pada + ")\n" +
         "Janma Mahadasha at Birth: " + bd.lord + " Mahadasha (" + bd.totalYears + " Years) — Elapsed in Mother's Womb (Bhukta): " + bd.elapsed.years + "Y " + bd.elapsed.months + "M " + bd.elapsed.days + "D | Balance Remaining at Birth (Bhogya): " + bd.remaining.years + "Y " + bd.remaining.months + "M " + bd.remaining.days + "D (Ended " + bd.endDateStr + ")\n" +
         "Current Forecast Dasha Stack: " + m0.dasha.md + " Mahadasha -> " + m0.dasha.ad + " Antardasha -> " + m0.dasha.pd + " Pratyantar\n\n" +
-        "Overall 12-Month Synthesis: Operating with " + RASHIS[p.lagnaRashiIdx].shortEn + " Lagna and " + RASHIS[p.moonRashiIdx].shortEn + " Janma Rashi under the " + m0.dasha.md + "-" + m0.dasha.ad + " planetary period, this 12-month cycle rewards strategic patience paired with timely execution during High Momentum windows (" + bestMonths + "). Career, business expansion, and financial commitments gain maximum traction when Guru (Jupiter) and Shani (Saturn) transit supportive houses free of Vedha obstruction, whereas Careful & Consolidate months (" + cautionMonths + ") call for prudent risk management, clear communication with spouse and family, and disciplined health routines.\n\n" +
+        "Overall 12-Month Synthesis: Operating with " + RASHIS[p.lagnaRashiIdx].shortEn + " Lagna and " + RASHIS[p.moonRashiIdx].shortEn + " Janma Rashi under the " + m0.dasha.md + "-" + m0.dasha.ad + " planetary period, this 12-month cycle rewards strategic patience paired with timely execution during High Momentum windows (" + bestMonths + "). Career, business expansion, and financial commitments gain maximum traction when Guru (Jupiter, ~13-month cycle) and Shani (Saturn, ~2.5-year cycle) transit supportive houses free of Vedha obstruction, whereas Careful & Consolidate months (" + cautionMonths + ") call for prudent risk management, clear communication with spouse and family, and disciplined health routines.\n\n" +
         "— By the God's Grace, developed by Swapnanta Kumar and team";
     }
   }
@@ -1583,20 +1883,9 @@ document.addEventListener("DOMContentLoaded", function () {
       isTransit: false
     });
 
-    document.getElementById("odiaTransitSvgWrap").innerHTML = buildOdiaBhavaSvg({
-      planets: m0.tPlanets,
-      retroFlags: {},
-      lagnaIdx: p.lagnaRashiIdx,
-      moonIdx: p.moonRashiIdx,
-      anchorIdx: p.moonRashiIdx,
-      centerTitle: m0.label,
-      centerSub1: lang === "or" ? "ଜନ୍ମ ରାଶି: " + RASHIS[p.moonRashiIdx].or : "Rashi: " + RASHIS[p.moonRashiIdx].shortEn,
-      nakRashiCode: nakRashiCode,
-      centerSub2: m0.dasha.md + "-" + m0.dasha.ad,
-      isTransit: true
-    });
-
+    renderTransitChakra(p);
     renderSphutaTable(p);
+    renderSlowTransits(p);
     renderOverallReport(p);
     renderMonths(p);
   }
@@ -1639,8 +1928,15 @@ document.addEventListener("DOMContentLoaded", function () {
     const birthDasha = computeBirthDashaBalance(moonDeg, birthDateObj);
 
     const smParts = startMonth.split("-").map(Number);
-    const months = [];
+    const refDateUTC = new Date(Date.UTC(smParts[0], smParts[1] - 1, 15, 6, 0));
+    const slowTransits = {
+      Saturn: findSlowTransitWindow(refDateUTC, "Saturn", system, moonRashiIdx),
+      Jupiter: findSlowTransitWindow(refDateUTC, "Jupiter", system, moonRashiIdx),
+      Rahu: findSlowTransitWindow(refDateUTC, "Rahu", system, moonRashiIdx),
+      Ketu: findSlowTransitWindow(refDateUTC, "Ketu", system, moonRashiIdx)
+    };
 
+    const months = [];
     for (let i = 0; i < 12; i++) {
       const d = new Date(Date.UTC(smParts[0], smParts[1] - 1 + i, 15, 6, 0));
       const mJD = toJulianDay(d.getUTCFullYear(), d.getUTCMonth() + 1, 15, 6);
@@ -1673,6 +1969,7 @@ document.addEventListener("DOMContentLoaded", function () {
       nakIdx: np.nakIdx,
       pada: np.pada,
       birthDasha: birthDasha,
+      slowTransits: slowTransits,
       months: months
     };
 
